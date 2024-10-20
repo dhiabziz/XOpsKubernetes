@@ -1,8 +1,26 @@
+version: "3.8"
 services:
-  php:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    # TODO
+  web:
+    build: ./
+    image: php:apache
+    env_file:
+      - .env
+    volumes:
+      - "./:/var/www"
+    ports:
+      - 8080:80
+    networks:
+      - linkinpurry-app
   db:
-# TODO
+    image: mysql:latest
+    env_file:
+      - .env
+    volumes:
+      - ./php/src/migrations/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - 3306:3306
+    networks:
+      - linkinpurry-app 
+
+networks:
+  linkinpurry-app:

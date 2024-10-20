@@ -1,0 +1,23 @@
+<?php
+
+require_once __DIR__ . '/../app/init.php';
+
+use app\core\Application;
+use app\controllers\HomeController;
+use app\controllers\AuthController;
+
+$config = [
+    'db' => [
+        'username' => $_ENV['MYSQL_USER'],
+        'password' => $_ENV['MYSQL_PASSWORD'],
+        'rootPassword' => $_ENV['MYSQL_ROOT_PASSWORD'],
+        'database' => $_ENV['MYSQL_DATABASE'],
+        'port' => $_ENV['MYSQL_PORT'],
+        'host' => $_ENV['MYSQL_HOST'],
+    ]
+];
+
+$app = new Application($config, __DIR__);
+$app->router->get('/', HomeController::class, 'index');
+$app->router->get('/login', AuthController::class, 'loginPage');
+$app->run();
