@@ -22,4 +22,14 @@ class LowonganService extends Service
     {
         return $this->lowonganRepository->findLowonganByCompanyId($company_id);
     }
+
+    public function getAllLowongan()
+    {
+        return $this-> lowonganRepository->findAllLowongan();
+    }
+
+    public function getAllLowonganOrderByLatest()
+    {
+        return $this-> lowonganRepository->findAllLowonganOrderByLatest();
+    }
 }

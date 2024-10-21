@@ -1,0 +1,158 @@
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.header, .header * {
+    background-color: white;
+}
+
+.nav, .nav__left,
+.nav__list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.nav {
+    height: calc(var(--header-height) + 2rem);
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 13rem;
+    border-bottom: 1px solid var(--text-color-light);
+}
+
+.nav__logo {
+    width: 2rem;
+    height: 2rem;
+}
+
+.search-container {
+    display: flex;
+    align-items: left;
+    width: 15rem;
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.4rem;
+}
+
+.search-container, .search-container * {
+    background-color: rgb(234, 239, 245);
+}
+
+.search-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--text-color);
+    margin-right: 10px;
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    font-size: 0.9rem;
+    width: 100%;
+}
+
+.search-input::placeholder {
+    color: #787676;
+}
+
+.location-icon {
+    height: 1.25rem;
+    padding-right: 0.5rem;
+}
+
+.location-container {
+    width: 10rem;
+}
+
+.nav__btn {
+    padding: 0.4rem 0.8rem;
+    border-color:#0077b7;
+    border-radius: 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0077b7;
+}
+
+.nav__btn:hover {
+    background-color: #0077b7;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.nav__list {
+    gap: 4rem;
+}
+
+.nav__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    color: var(--text-color);
+}
+
+.nav__link-history, .nav__link-profile {
+    gap: 0rem;
+}
+
+.nav__item {
+    font-size: 0.8rem;
+    z-index: 200;
+}
+
+.nav__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.nav__active {
+    border-bottom: 2px solid var(--text-color-dark);
+}
+
+.auth-container {
+    display: flex;
+    gap: 1rem;
+}
+
+.filter-container {
+    display: flex;
+    gap: 10px;
+    padding: 0.4rem 13rem;
+    border-bottom: 1px solid var(--text-color-light);
+}
+
+.filter-button {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    font-size: 14px;
+    color: var(--text-color);
+    font-weight: 600;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background-color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+}
+
+.filter-button:hover {
+    background-color: #f0f0f0;
+}
+
+.arrow-down {
+    margin-left: 10px;
+    font-size: 10px;
+}
+
+.filter-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.5);
+}

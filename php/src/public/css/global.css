@@ -1,0 +1,42 @@
+:root {
+    --body-color: #f4f2ee;
+    --text-color: #787676;
+    --text-color-light: #aeb8d6;
+    --text-color-dark: #615f5f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter';
+}
+
+body {
+    background-color: var(--body-color);
+    margin-top: 9rem;
+    display: flex;
+    justify-content: center;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+h2 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+p {
+    font-size: 14px;
+    color: #777;
+}
+
+html {
+    scroll-behavior: smooth;
+}

@@ -13,7 +13,7 @@ class Repository
         $this->connection = Application::$db::$connection;
     }
 
-    public function execute(string $sqlQuery, array $params) 
+    public function execute(string $sqlQuery, array $params = []) 
     {
         $statement = $this->connection->prepare($sqlQuery);
         foreach ($params as $key => $value) {
@@ -25,13 +25,13 @@ class Repository
         return $statement;
     }
 
-    public function findOne(string $sqlQuery, array $params = []) 
+    public function findOne(string $sqlQuery, array $params) 
     {
         $statement = $this->execute($sqlQuery, $params);
         return $statement->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function findAll(string $sqlQuery, array $params) 
+    public function findAll(string $sqlQuery, array $params = []) 
     {
         $statement = $this->execute($sqlQuery, $params);
         return $statement->fetchAll(PDO::FETCH_ASSOC);

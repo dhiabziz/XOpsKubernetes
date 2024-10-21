@@ -11,14 +11,13 @@ class Controller
     public function render(string $viewFile, array $data = []) {
         $viewPath = self::VIEW_DIR . $this->viewPageDir . "/" . $viewFile . ".php";
         $layoutPath = self::VIEW_DIR . "layouts/layout.php";
-        $pageStyle = $viewFile;
+        $pageStyle = $this->viewPageDir;
         $pageTitle = ucwords($viewFile);
 
         if (!file_exists($viewPath)) {
             throw new \Exception("Failed to load view: File $viewFile not found.");
         }
 
-        extract($data);
         
         ob_start();
         include_once($viewPath);
@@ -28,9 +27,7 @@ class Controller
     }
 
     public function renderComponent(string $componentFile, array $data = [])
-    {
-        extract($data);
-        
+    {   
         ob_start();
         include_once self::VIEW_DIR . "/components/$componentFile.php";
         return ob_get_clean();

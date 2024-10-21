@@ -1,0 +1,59 @@
+.job-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 35rem;
+}
+
+.job-card {
+    display: flex;
+    align-items: flex-start;
+    padding: 15px 0;
+    border-bottom: 1px solid #e0e0e0;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.company-logo {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+}
+
+.job-info {
+    flex-grow: 1;
+}
+
+.job-info p {
+    font-size: 0.8rem;
+}
+
+.job-title {
+    font-size: 1rem;
+    color: #0073b1;
+    margin-bottom: 5px;
+}
+
+.joblist-header {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #aeb8d6;
+}
+
+.home-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.loading-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.loading-container p {
+    text-align: center;
+}

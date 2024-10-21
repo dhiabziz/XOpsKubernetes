@@ -35,4 +35,19 @@ class LowonganRepository extends Repository
 
         return $this->findAll($sqlQuery, $params);
     }
+
+    public function findAllLowongan()
+    {
+        $sqlQuery = "
+            SELECT *
+            FROM lowongan
+        ";
+
+        return $this->findAll($sqlQuery);
+    }
+
+    public function getAllLowongan(array $options)
+    {
+        
+    }
 }
