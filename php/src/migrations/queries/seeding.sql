@@ -31,11 +31,11 @@ VALUES
     (5, 'Data Scientist', 'Analyze large datasets to drive business decisions.', 'Full-time', 'hybrid', TRUE, NOW(), NOW()),
     (6, 'Product Manager', 'Lead product development and lifecycle.', 'Full-time', 'remote', TRUE, NOW(), NOW()),
     (9, 'UX Designer', 'Design user interfaces and experiences.', 'Full-time', 'on-site', TRUE, NOW(), NOW()),
-    (7, 'DevOps Engineer', 'Automate cloud infrastructure.', 'Contract', 'hybrid', TRUE, NOW(), NOW()),
+    (7, 'DevOps Engineer', 'Automate cloud infrastructure.', 'Internship', 'hybrid', TRUE, NOW(), NOW()),
     (7, 'Marketing Specialist', 'Drive digital marketing campaigns.', 'Full-time', 'remote', TRUE, NOW(), NOW()),
     (8, 'QA Engineer', 'Test and ensure the quality of software.', 'Part-time', 'on-site', TRUE, NOW(), NOW()),
     (1, 'Frontend Developer', 'Build user-friendly web interfaces.', 'Full-time', 'hybrid', TRUE, NOW(), NOW()),
-    (6, 'Backend Developer', 'Develop server-side logic and APIs.', 'Contract', 'remote', TRUE, NOW(), NOW()),
+    (6, 'Backend Developer', 'Develop server-side logic and APIs.', 'Internship', 'remote', TRUE, NOW(), NOW()),
     (3, 'HR Manager', 'Manage human resources and recruitment.', 'Full-time', 'on-site', TRUE, NOW(), NOW());
 
 INSERT INTO attachmentlowongan (lowongan_id, file_path)

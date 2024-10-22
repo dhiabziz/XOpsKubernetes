@@ -1,22 +1,120 @@
-document.addEventListener("DOMContentLoaded", function() {
-    let currentPage = 1;
-    const contentDiv = document.getElementById("job-container");
-    const loadingDiv = document.getElementById("loading-container");
+let currentPage = 1;
+let hasMoreContent = true;
+let isLoading = false;
 
-    loadContent(currentPage);
+const debouncedLoadContent = debounce(loadContent, 1000);
 
-    const observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-            currentPage++;
-            loadContent(currentPage);
+function loadContent(page) {
+    const contentDiv = document.getElementById("job-cards");
+    const loadingDiv = document.getElementById("loading");
+
+    hasMoreContent = true;
+
+    let query = buildFilterQuery();
+    query += `&page=${page}`;
+
+    fetch(`/search?${query}`)
+        .then(response => response.text())
+        .then(data => {
+                console.log(data);
+                if (!data) {
+                    hasMoreContent = false;
+                    const loadingText = document.getElementById("loading-text");
+                    loadingText.innerText = 'Tidak ada lagi lowongan yang tersedia';
+                } else {
+                    contentDiv.insertAdjacentHTML('beforeend', data);
+                    loadingText.innerText = 'Memuat konten...';
+                }
+        })
+        .catch(error => {
+            console.error('Error fetching content:', error);
+        });
+}
+
+function toggleDropdown(dropdownId) {
+    const dropdown = document.getElementById(dropdownId);
+    const allDropdowns = document.getElementsByClassName('dropdown-content');
+
+    for (let i = 0; i < allDropdowns.length; i++) {
+        if (allDropdowns[i] !== dropdown) {
+            allDropdowns[i].style.display = 'none';
         }
-    }, {threshold: 1.0});
+    }
 
-    observer.observe(loadingDiv);
+    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+}
 
-    function loadContent(page) {
-        loadingDiv.style.display = 'block';
+window.onclick = function(event) {
+    if (!event.target.matches('.filter-button')) {
+        const dropdowns = document.getElementsByClassName('dropdown-content');
+        for (let i = 0; i < dropdowns.length; i++) {
+            const openDropdown = dropdowns[i];
+            if (!openDropdown.contains(event.target)) {
+                openDropdown.style.display = 'none';
+            }
+        }
+    }
+}
 
-        
+function applyFilter()
+{
+    currentPage = 1;
+    query = buildFilterQuery();
+    sendRequest(query);
+    debouncedLoadContent(currentPage);
+}
+
+function sendRequest($query)
+{
+    let xhr = new XMLHttpRequest();
+    let url = '/search?' + $query;
+    
+    xhr.open('GET', url);
+    xhr.onload = function () {
+        if (this.status === 200) {
+            document.getElementById('job-cards').innerHTML = this.responseText;
+        }
+    };
+
+    xhr.send();
+}
+
+function buildFilterQuery() {
+    let selectedDateOrder = document.querySelector('input[name="date"]:checked')?.value || '';
+    let selectedLocationType = getCheckedValues('location-type-dropdown');
+    let selectedJobType = getCheckedValues('job-type-dropdown');
+
+    let query = `date=${selectedDateOrder}&locationType=${selectedLocationType}&jobType=${selectedJobType}`;
+    return query;
+}
+
+function getCheckedValues(dropdownId) {
+    const checkboxes = document.querySelectorAll(`#${dropdownId} input[type="checkbox"]:checked`);
+    let values = [];
+    checkboxes.forEach(checkbox => {
+        values.push(checkbox.parentElement.textContent.trim());
+    });
+    return values.join(',');
+}
+
+function debounce(func, delay) {
+    let timeout;
+    return function () {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            func.apply(this, arguments);
+        }, delay);
+    };
+}
+
+document.querySelectorAll('.dropdown-content .btn').forEach(button => {
+    button.addEventListener('click', applyFilter)
+});
+
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight) {
+        debouncedLoadContent(currentPage);
+        currentPage++;
     }
 })

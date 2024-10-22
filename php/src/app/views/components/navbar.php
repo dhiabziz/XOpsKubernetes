@@ -49,11 +49,11 @@ function isNavActive($url) {
         </ul>
 
         <?php if ($hasLoggedIn) {?>
-            <button class="nav__btn">Keluar</button>
+            <button class="btn">Keluar</button>
         <?php } else {?>
             <div class="auth-container">
-                <button class="nav__btn">Masuk</button>
-                <button class="nav__btn">Daftar</button>
+                <button class="btn">Masuk</button>
+                <button class="btn">Daftar</button>
             </div>
         <?php }?>
     </nav>
@@ -61,18 +61,47 @@ function isNavActive($url) {
 
 <?php if ($role !== 'company') {?>
     <div class="filter-container">
-        <button class="filter-button">
-            Jenis pekerjaan
-            <span class="arrow-down">&#x25BC;</span>
-        </button>
-        <button class="filter-button">
-            Tipe lokasi
-            <span class="arrow-down">&#x25BC;</span>
-        </button>
-        <button class="filter-button">
-            Waktu diposting
-            <span class="arrow-down">&#x25BC;</span>
-        </button>
+        <div class="dropdown">
+            <button class="filter-button" onClick="toggleDropdown('job-type-dropdown')">
+                Jenis pekerjaan
+                <span class="arrow-down">&#x25BC;</span>
+            </button>
+            <div id="job-type-dropdown" class="dropdown-content">
+                <label><input type="checkbox" value="Full-time"> Full-time</label>
+                <label><input type="checkbox"> Part-time</label>
+                <label><input type="checkbox"> Internship</label>
+                <div class="dropdown-button">
+                    <button class="btn">Filter</button>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <button class="filter-button" onClick="toggleDropdown('location-type-dropdown')">
+                Tipe lokasi
+                <span class="arrow-down">&#x25BC;</span>
+            </button>
+            <div id="location-type-dropdown" class="dropdown-content">
+                <label><input type="checkbox"> On-site</label>
+                <label><input type="checkbox"> Hybrid</label>
+                <label><input type="checkbox"> Remote</label>
+                <div class="dropdown-button">
+                    <button class="btn">Filter</button>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <button class="filter-button" onClick="toggleDropdown('date-dropdown')">
+                Waktu diposting
+                <span class="arrow-down">&#x25BC;</span>
+            </button>
+            <div id="date-dropdown" class="dropdown-content"> 
+                <label><input type="radio" name="date" value="asc"> Terurut menaik</label>
+                <label><input type="radio" name="date" value="desc"> Terurut menurun</label>
+                <div class="dropdown-button">
+                    <button class="btn">Urutkan</button>
+                </div>
+            </div>
+        </div>
     </div>
 <?php }?>
 </header>

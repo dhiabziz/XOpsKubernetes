@@ -57,3 +57,19 @@
 .loading-container p {
     text-align: center;
 }
+
+.edit-lowongan-container {
+    display: flex;
+    gap: 1rem;
+}
+
+.delete {
+    border-color: #c83a3a;
+    color: #c83a3a;
+}
+
+.delete:hover {
+    background-color: #c83a3a;
+    color: #fff;
+    transition: all 0.3s ease;
+}

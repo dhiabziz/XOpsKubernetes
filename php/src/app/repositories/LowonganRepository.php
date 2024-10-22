@@ -6,6 +6,8 @@ use app\core\Application;
 
 class LowonganRepository extends Repository
 {
+    private int $limit = 5;
+
     public function findLowonganByLowonganId(int $lowongan_id)
     {
         $sqlQuery = "
@@ -46,8 +48,60 @@ class LowonganRepository extends Repository
         return $this->findAll($sqlQuery);
     }
 
-    public function getAllLowongan(array $options)
+    public function getLowongan(array $options)
     {
+        $sqlQuery = "SELECT * FROM lowongan";
         
+        $searchCond = "";
+        if ((isset($options['locationType']) && $options['locationType'] !== '') ||
+            (isset($options['jobType']) && $options['jobType'] !== '')) {
+            $searchCond = " WHERE ";
+
+            $firstCond = true;
+            if (isset($options['locationType']) && $options['locationType'] !== '') {
+                $locationTypes = explode(',', $options['locationType']);
+                $searchCond .= "(jenis_lokasi = '" . $locationTypes[0] . "'";
+                array_shift($locationTypes);
+
+                foreach ($locationTypes as $locationType) {
+                    $searchCond .= " OR jenis_lokasi = '" . $locationType . "'";
+                }
+                
+                $searchCond .= ") ";
+                $firstCond = false;
+            }
+
+            if (isset($options['jobType']) && $options['jobType'] !== '') {
+                if (!$firstCond) {
+                    $searchCond .= "AND ";
+                }
+
+                $jobTypes = explode(',', $options['jobType']);
+                $searchCond .= "(jenis_pekerjaan = '" . $jobTypes[0] . "'";
+                array_shift($jobTypes);
+
+                foreach ($jobTypes as $jobType) {
+                    $searchCond .= " OR jenis_pekerjaan = '" . $jobType . "'";
+                }
+                
+                $searchCond .= ") ";
+                $firstCond = false;
+            }
+        }
+
+        $sortCond = "";
+        if (isset($options['date']) && $options['date'] !== '') {
+            $sortCond = " ORDER BY created_at " . strtoupper($options['date']);
+        }
+
+        $limitCond = " LIMIT " . $this->limit;
+        if (isset($options['page']) && $options['page'] !== '') {
+            $pageNumber = intval($options['page']);
+            $offset = ($pageNumber - 1) * $this->limit;
+            $limitCond .= " OFFSET " . $offset;
+        }
+
+        $sqlQuery = $sqlQuery . $searchCond . $sortCond . $limitCond . ";";
+        return $this->findAll($sqlQuery);
     }
 }

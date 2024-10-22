@@ -1,6 +1,8 @@
 <?php
 
 namespace app\controllers;
+
+use app\core\Application;
 use app\core\Controller;
 use app\services\LowonganService;
 use app\services\UserService;
@@ -22,17 +24,28 @@ class HomeController extends Controller
         $hasLoggedIn = !empty($_SESSION['username']);
         $role = $hasLoggedIn ? $_SESSION['role'] : 'guest';
         
+        $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';
+
         if ($role === 'company') {
-            $this->indexCompany();
-            return;
+            $result = $this->lowonganService->getLowonganByUserId(intval($_SESSION['user_id']));
+        }
+        else {
+            $result = $this->lowonganService->getLowongan();
         }
 
-        $result = $this->lowonganService->getAllLowongan();
+        $data = $this->lowonganData($result);
+
+        $this->render('index', $data);
+    }
+
+    public function lowonganData(array $result)
+    {
         $data = [];
 
         foreach ($result as $row)
         {
             $lowongan['jobTitle'] = $row['posisi'];
+            $lowongan['jobType'] = $row['jenis_pekerjaan'];
             $lowongan['locationType'] = ucfirst($row['jenis_lokasi']);
             $createdAt = new \DateTime($row['created_at']);
             $lowongan['createdAt'] = $createdAt->format('M d, Y g:i A');
@@ -43,11 +56,14 @@ class HomeController extends Controller
             $data[] = $lowongan;
         }
 
-        $this->render('index', $data);
+        return $data;
     }
 
-    public function indexCompany()
+    public function search()
     {
-        echo 'indexCompany';
+        $options = Application::$app->request->getQueryParams();
+        $result = $this->lowonganService->getLowongan($options);
+        $data = $this->lowonganData($result);
+        return $this->renderComponent('home/lowongan-card', $data);
     }
 }
