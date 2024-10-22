@@ -36,7 +36,7 @@
     align-items: left;
     width: 15rem;
     border-radius: 0.5rem;
-    padding: 0.4rem 0.4rem;
+    padding: 0.6rem 0.6rem;
 }
 
 .search-container, .search-container * {
@@ -53,7 +53,7 @@
 .search-input {
     border: none;
     outline: none;
-    font-size: 0.9rem;
+    font-size: 1rem;
     width: 100%;
 }
 
@@ -81,6 +81,7 @@
     justify-content: center;
     gap: 0.1rem;
     color: var(--text-color);
+    font-size: 0.9rem;
 }
 
 .nav__link-history, .nav__link-profile {
@@ -93,8 +94,8 @@
 }
 
 .nav__icon {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 1.7rem;
+    height: 1.7rem;
 }
 
 .nav__active {
@@ -117,7 +118,7 @@
     display: flex;
     align-items: center;
     padding: 8px 15px;
-    font-size: 14px;
+    font-size: 1rem;
     color: var(--text-color);
     font-weight: 600;
     border: 1px solid #ddd;
@@ -129,12 +130,14 @@
 }
 
 .filter-button:hover, .filter-button:hover * {
-    background-color: #0073b1;  
+    background-color: #0073b1;
+    color: white;
 }
 
 .arrow-down {
     margin-left: 10px;
     font-size: 10px;
+    transition: all 0.3s ease;
 }
 
 .filter-button:focus {

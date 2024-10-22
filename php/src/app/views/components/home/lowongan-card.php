@@ -17,14 +17,18 @@ foreach ($data as $lowongan)
     $jobType = $lowongan['jobType'];
 
     $html = <<<"EOT"
-    <div class="job-card">
-        <img class="company-logo" src="assets/icons/user.png">
-        <div class="job-info">
-            <h3 class="job-title">$jobTitle</h3>
-            <p class="company">$company</p>
-            <p class="location-type">$jobType, $locationType</p>
-            <p class="created-at">$createdAt</p>
-        </div>'
+    <a href="lowongan/:id">
+        <div class="job-card">
+            <img class="company-logo" src="assets/icons/user.png">
+            <div class="job-info">
+                <h3 class="job-title">$jobTitle</h3>
+                <p class="job-company">$company</p>
+                <div class="tags home-job-tags">
+                    <span class="tag">$jobType</span>
+                    <span class="tag">$locationType</span>
+                </div>
+                <p class="created-at">$createdAt</p>
+            </div>'
 EOT;
 
     if ($role === 'company') {
@@ -36,7 +40,7 @@ EOT;
 EOT;
     }
 
-    $html .= "</div>";
+    $html .= "</div></a>";
     $result = $result . $html;
 }
 

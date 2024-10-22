@@ -53,12 +53,16 @@ class LowonganRepository extends Repository
         $sqlQuery = "SELECT * FROM lowongan";
         
         $searchCond = "";
-        if ((isset($options['locationType']) && $options['locationType'] !== '') ||
-            (isset($options['jobType']) && $options['jobType'] !== '')) {
+
+        $setSearchWord = (isset($options['search']) && $options['search'] !== '');
+        $setLocationType = (isset($options['locationType']) && $options['locationType'] !== '');
+        $setJobType = (isset($options['jobType']) && $options['jobType'] !== '');
+
+        if ($setSearchWord || $setLocationType || $setJobType) {
             $searchCond = " WHERE ";
 
             $firstCond = true;
-            if (isset($options['locationType']) && $options['locationType'] !== '') {
+            if ($setLocationType) {
                 $locationTypes = explode(',', $options['locationType']);
                 $searchCond .= "(jenis_lokasi = '" . $locationTypes[0] . "'";
                 array_shift($locationTypes);
@@ -71,7 +75,7 @@ class LowonganRepository extends Repository
                 $firstCond = false;
             }
 
-            if (isset($options['jobType']) && $options['jobType'] !== '') {
+            if ($setJobType) {
                 if (!$firstCond) {
                     $searchCond .= "AND ";
                 }
@@ -83,6 +87,18 @@ class LowonganRepository extends Repository
                 foreach ($jobTypes as $jobType) {
                     $searchCond .= " OR jenis_pekerjaan = '" . $jobType . "'";
                 }
+                
+                $searchCond .= ") ";
+                $firstCond = false;
+            }
+
+            if ($setSearchWord) {
+                if (!$firstCond) {
+                    $searchCond .= "AND ";
+                }
+
+                $searchWord = $options['search'];
+                $searchCond .= "(posisi LIKE '" . $searchWord . "%'";
                 
                 $searchCond .= ") ";
                 $firstCond = false;

@@ -31,10 +31,10 @@ function isNavActive($url) {
                 <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.63-5.11A7.5 7.5 0 1110.75 3.75a7.5 7.5 0 017.5 7.5z"/>
                 </svg>
-                <input type="text" class="search-input" placeholder="<?php echo ($role === 'company') ? 'Lowongan Anda' : 'Nama posisi' ?>">
+                <input type="text" class="search-input" id="search-input" placeholder="<?php echo ($role === 'company') ? 'Lowongan Anda' : 'Nama posisi' ?>">
             </div>
 
-            <button class="nav__btn">Cari</button>
+            <button class="nav__btn" id="search-btn">Cari</button>
         </div>
 
         <ul class="nav__list">

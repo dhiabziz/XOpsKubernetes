@@ -17,7 +17,6 @@ $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';
             <div class="job-cards" id="job-cards">
                 <?php include_once Application::$BASE_PATH . '/../app/views/components/home/lowongan-card.php'; ?>
             </div>
-            
         </div>
     </div>
     

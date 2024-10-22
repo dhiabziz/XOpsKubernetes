@@ -59,9 +59,8 @@ window.onclick = function(event) {
 function applyFilter()
 {
     currentPage = 1;
-    query = buildFilterQuery();
-    sendRequest(query);
-    debouncedLoadContent(currentPage);
+    $query = buildFilterQuery();
+    sendRequest($query);
 }
 
 function sendRequest($query)
@@ -80,12 +79,20 @@ function sendRequest($query)
 }
 
 function buildFilterQuery() {
+    let searchWord = document.getElementById("search-input").value;
     let selectedDateOrder = document.querySelector('input[name="date"]:checked')?.value || '';
     let selectedLocationType = getCheckedValues('location-type-dropdown');
     let selectedJobType = getCheckedValues('job-type-dropdown');
 
-    let query = `date=${selectedDateOrder}&locationType=${selectedLocationType}&jobType=${selectedJobType}`;
-    return query;
+    let query = [
+        `search=${searchWord}`,
+        `date=${selectedDateOrder}`,
+        `locationType=${selectedLocationType}`,
+        `jobType=${selectedJobType}`
+    ];;
+
+    
+    return query.join("&");
 }
 
 function getCheckedValues(dropdownId) {
@@ -108,8 +115,13 @@ function debounce(func, delay) {
 }
 
 document.querySelectorAll('.dropdown-content .btn').forEach(button => {
-    button.addEventListener('click', applyFilter)
+    button.addEventListener('click', applyFilter);
+    button.addEventListener('click', updateAutoScrollText);
 });
+
+searchButton = document.getElementById("search-btn");
+searchButton.addEventListener('click', applyFilter);
+searchButton.addEventListener('click', updateAutoScrollText);
 
 
 window.addEventListener('scroll', () => {
@@ -118,3 +130,13 @@ window.addEventListener('scroll', () => {
         currentPage++;
     }
 })
+
+function updateAutoScrollText() {
+    const documentHeight = document.documentElement.scrollHeight;
+    const viewportHeight = window.innerHeight;
+
+    if (documentHeight <= viewportHeight) {
+        const loadingText = document.getElementById("loading-text");
+        loadingText.innerText = 'Tidak ada lagi lowongan yang tersedia';
+    }
+}
