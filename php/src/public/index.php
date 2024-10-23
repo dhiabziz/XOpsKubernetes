@@ -21,5 +21,6 @@ $app = new Application($config, __DIR__);
 $app->router->get('/', HomeController::class, 'index');
 $app->router->get('/search', HomeController::class, 'search');
 $app->router->get('/login', AuthController::class, 'loginPage');
+$app->router->get('/register', AuthController::class, 'registerPage');
 
 $app->run();

@@ -53,7 +53,9 @@ function isNavActive($url) {
         <?php } else {?>
             <div class="auth-container">
                 <button class="btn">Masuk</button>
-                <button class="btn">Daftar</button>
+                <a href="/register">
+                    <button class="btn">Daftar</button>
+                </a>
             </div>
         <?php }?>
     </nav>

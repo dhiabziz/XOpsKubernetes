@@ -19,4 +19,24 @@ class AuthController extends Controller
     {
         $this->render('login');
     }
+
+    public function registerPage()
+    {
+        $this->render('register');
+    }
+
+    public function register()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $user_id = uniqid();
+            $email = $_POST['email'];
+            $phonenumber = $_POST['phonenumber'];
+            $password = $_POST['password'];
+
+            $this->userService->createUser($user_id, $email, $phonenumber, $password);
+            header('Location: /login');
+        }
+
+        $this->render('register');
+    }
 }
