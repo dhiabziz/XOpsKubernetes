@@ -54,6 +54,7 @@
 .joblist-header h2 {
     font-size: 1.4rem;
     font-weight: 600;
+    margin-bottom: 0.3rem;
 }
 
 .joblist-header p {
@@ -96,8 +97,8 @@
     margin-top: 0.4rem;
     margin-bottom: 1.5rem;
   }
-  
-  .tag {
+
+.tag {
     background-color: #f0f0f0;
     color: #787676;
     padding: 0.4rem 0.7rem;
@@ -105,19 +106,18 @@
     font-size: 0.9rem;
     font-weight: 500;
     display: inline-block;
-    
-  }
-  
-  .tag:hover {
+}
+
+.tag:hover {
     background-color: #e0e0e0;
-  }
+}
 
-  .home-job-tags {
+.home-job-tags {
     margin-bottom: 0rem;
-  }
+}
 
-  .home-job-tags .tag {
+.home-job-tags .tag {
     padding: 0.2rem 0.5rem;
     margin-bottom: 0.4rem;
     font-size: 0.8rem;
-  }
+}

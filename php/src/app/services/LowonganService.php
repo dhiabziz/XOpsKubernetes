@@ -15,11 +15,17 @@ class LowonganService extends Service
 
     public function getAllLowongan()
     {
-        return $this-> lowonganRepository->findAllLowongan(['page' => 1, 'limit' => 5]);
+        return $this->lowonganRepository->findAllLowongan(['page' => 1, 'limit' => 5]);
     }
 
-    public function getLowonganByUserId(int $userId) {
-        return $this-> lowonganRepository->findAllLowongan([':user_id' => $userId, 'page' => 1, 'limit' => 5]);
+    public function getLowonganByUserId(int $userId)
+    {
+        return $this->lowonganRepository->findLowonganByCompanyId($userId);
+    }
+
+    public function getLowonganByLowonganId(int $lowonganId)
+    {
+        return $this->lowonganRepository->findLowonganByLowonganId($lowonganId);
     }
 
     public function getLowongan(array $options = [])

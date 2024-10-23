@@ -17,4 +17,14 @@ class UserService extends Service
     {
         return $this->userRepository->findUserById($user_id);
     }
+
+    public function getCompanyDetailByUserId(int $user_id)
+    {
+        return $this->userRepository->findCompanyDetailById($user_id);
+    }
+
+    public function getCurrentRole()
+    {
+        return isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';
+    }
 }

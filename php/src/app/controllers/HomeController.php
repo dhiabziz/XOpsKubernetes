@@ -24,7 +24,7 @@ class HomeController extends Controller
         $hasLoggedIn = !empty($_SESSION['username']);
         $role = $hasLoggedIn ? $_SESSION['role'] : 'guest';
         
-        $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';
+        $role = $this->userService->getCurrentRole();
 
         if ($role === 'company') {
             $result = $this->lowonganService->getLowonganByUserId(intval($_SESSION['user_id']));
@@ -44,6 +44,7 @@ class HomeController extends Controller
 
         foreach ($result as $row)
         {
+            $lowongan['lowonganId'] = $row['lowongan_id'];
             $lowongan['jobTitle'] = $row['posisi'];
             $lowongan['jobType'] = $row['jenis_pekerjaan'];
             $lowongan['locationType'] = ucfirst($row['jenis_lokasi']);

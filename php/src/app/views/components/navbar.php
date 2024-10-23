@@ -4,6 +4,8 @@ $navLinks = [
     "Beranda" => "/",
 ];
 
+$currentPath = $_SERVER['REQUEST_URI'] ? $_SERVER['REQUEST_URI'] : '/';
+
 $hasLoggedIn = !empty($_SESSION['username']);
 $role = $hasLoggedIn ? $_SESSION['role'] : 'guest';
 
@@ -59,7 +61,7 @@ function isNavActive($url) {
     </nav>
 </div>
 
-<?php if ($role !== 'company') {?>
+<?php if ($currentPath === '/') {?>
     <div class="filter-container">
         <div class="dropdown">
             <button class="filter-button" onClick="toggleDropdown('job-type-dropdown')">

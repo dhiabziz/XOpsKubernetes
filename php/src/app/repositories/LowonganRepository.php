@@ -2,7 +2,6 @@
 
 namespace app\repositories;
 use app\core\Repository;
-use app\core\Application;
 
 class LowonganRepository extends Repository
 {
@@ -98,7 +97,7 @@ class LowonganRepository extends Repository
                 }
 
                 $searchWord = $options['search'];
-                $searchCond .= "(posisi LIKE '" . $searchWord . "%'";
+                $searchCond .= "(posisi LIKE '%" . $searchWord . "%'";
                 
                 $searchCond .= ") ";
                 $firstCond = false;

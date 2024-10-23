@@ -5,6 +5,7 @@ require_once __DIR__ . '/../app/init.php';
 use app\core\Application;
 use app\controllers\HomeController;
 use app\controllers\AuthController;
+use app\controllers\LowonganController;
 
 $config = [
     'db' => [
@@ -21,5 +22,6 @@ $app = new Application($config, __DIR__);
 $app->router->get('/', HomeController::class, 'index');
 $app->router->get('/search', HomeController::class, 'search');
 $app->router->get('/login', AuthController::class, 'loginPage');
+$app->router->get('/lowongan/:id', LowonganController::class, 'index');
 
 $app->run();

@@ -2,7 +2,7 @@ let currentPage = 1;
 let hasMoreContent = true;
 let isLoading = false;
 
-const debouncedLoadContent = debounce(loadContent, 1000);
+const debouncedLoadContent = debounce(loadContent, 600);
 
 function loadContent(page) {
     const contentDiv = document.getElementById("job-cards");
