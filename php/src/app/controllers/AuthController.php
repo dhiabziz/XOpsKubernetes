@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\core\Application;
 use app\core\Controller;
 use app\services\UserService;
 
@@ -22,34 +23,54 @@ class AuthController extends Controller
 
     public function login()
     {
+        // Ensure the request method is POST
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             http_response_code(405); // Method Not Allowed
             echo json_encode(['status' => 405, 'message' => 'Invalid request method']);
             return;
         }
 
-        $email = $_POST['email'] ?? '';
-        $password = $_POST['password'] ?? '';
-        $role = $_POST['role'] ?? '';
+        // Retrieve credentials from the request body
+        $credentials = Application::$app->request->getBody();
+        $email = $credentials['email'] ?? '';
+        $password = $credentials['password'] ?? '';
+        $role = $credentials['role'] ?? '';
 
+        // Validate input
         if (empty($email)) {
             echo json_encode(['status' => 400, 'message' => 'Email required']);
             return;
         }
 
         try {
-            $response = $this->userService->login($email, $password, $role);
+            // Call the user service to perform login
+            $response = $this->userService->login($credentials);
 
-            if ($response['status'] === 400) {
-                echo json_encode($response);
+            // Handle unsuccessful login attempt
+            if ($response['status'] !== 'success') {
+                http_response_code(400); // Bad Request
+                echo json_encode(['status' => 400, 'message' => 'Invalid email or password']);
                 return;
             }
 
-            echo json_encode(['status' => 200, 'message' => 'Login successful']);
+            // On success, return a success message with optional token
+            http_response_code(200); // OK
+            echo json_encode([
+                'status' => 200,
+                'message' => 'Login successful',
+                'token' => $response['token'] ?? null,
+                'user' => $response['user']
+            ]);
         } catch (\Exception $e) {
-            echo json_encode(['status' => 500, 'message' => 'Server error: ' . $e->getMessage()]);
+            // Handle server errors
+            http_response_code(500); // Internal Server Error
+            echo json_encode([
+                'status' => 500,
+                'message' => 'Server error: ' . $e->getMessage()
+            ]);
         }
     }
+
 
     public function logout()
     {

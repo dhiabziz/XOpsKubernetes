@@ -158,4 +158,18 @@ class UserRepository extends Repository
         $base64 = str_replace(['-', '_'], ['+', '/'], $data);
         return base64_decode($base64);
     }
+
+    public function findCompanyDetailById(int $user_id)
+    {
+        $sqlQuery = "
+            SELECT * 
+            FROM companydetail
+            WHERE user_id = :user_id;
+        ";
+        $params = [
+            'user_id' => $user_id
+        ];
+
+        return $this->findOne($sqlQuery, $params);
+    }
 }
