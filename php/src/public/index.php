@@ -5,12 +5,11 @@ require_once __DIR__ . '/../app/init.php';
 use app\core\Application;
 use app\controllers\HomeController;
 use app\controllers\AuthController;
-
+use app\controllers\LowonganController;
 
 if (!session_id()) {
     session_start();
 };
-use app\controllers\LowonganController;
 
 $config = [
     'db' => [
