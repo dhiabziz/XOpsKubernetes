@@ -27,8 +27,8 @@ class UserRepository extends Repository
     public function createUser(int $user_id, string $email, string $password, string $role)
     {
         $sqlQuery = "
-            INSERT INTO user (user_id, email, phonenumber, password, role)
-            VALUES (:user_id, :email, :phonenumber, :password, :role);
+            INSERT INTO user (user_id, email, password, role)
+            VALUES (:user_id, :email, :password, :role);
         ";
         $params = [
             'user_id' => $user_id,
