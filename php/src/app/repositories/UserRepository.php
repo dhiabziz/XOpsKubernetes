@@ -35,20 +35,18 @@ class UserRepository extends Repository
         return $this->execute($sqlQuery, $params);
     }
 
-    public function findUserByEmailorPhone(string $email, string $phonenumber)
+    public function findUserByEmail(string $email)
     {
         $sqlQuery = "
             SELECT *
             FROM user
             WHERE email = :email
-            OR phomemumber = :phonenumber;
         ";
         $params = [
-            'email' => $email,
-            'phonenumber' => $phonenumber
+            'email' => $email
         ];
 
-        return $this->execute($sqlQuery, $params);
+        return $this->findOne($sqlQuery, $params);
     }
 
 }

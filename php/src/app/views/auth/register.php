@@ -1,22 +1,21 @@
-<div class = "register-container">
-    <h2>Register</h2>
-    <form action="/register", method="POST">
-        <div class="input-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required>
+<div class="auth-container">
+    <div class="auth-header">
+        <h2 class="auth-title">Daftar</h2>
+        <p class="auth-description">Jelajahi dunia kerja di LinkinPurry.</p>
+    </div>
+    <form action="/login" method="POST">
+        <div class="auth-input">
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="text" id="username" name="username" placeholder="Email" required>
+                <label class="form-error" id="form-error-username"></label>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+                <label class="form-error" id="form-error-password"></label>
+            </div>
         </div>
-        <div class="input-group">
-            <label for="phonenumber">Nomor Telepon</label>
-            <input type="tel" id="phonenumber" name="phonenumber" required>
-        </div>
-        <div class="input-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" required>
-        </div>
-        <div class="checkbox">
-            <input type="checkbox" id="remember" name="remember">
-            <span>Ingat Saya!</span>
-        </div>
-        <button type="submit" class="register-btn">Daftar</button>
+        <button type="submit" class="auth-btn">Masuk</button>
     </form>
 </div>

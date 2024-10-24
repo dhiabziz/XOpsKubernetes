@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\core\Application;
 use app\core\Controller;
 use app\services\UserService;
 
@@ -18,6 +19,13 @@ class AuthController extends Controller
     public function loginPage()
     {
         $this->render('login');
+    }
+
+    public function login()
+    {
+        $credentials = Application::$app->request->getBody();
+        $this->userService->login($credentials);
+        echo Application::$app->response->jsonEncode(200, []);
     }
 
     public function registerPage()

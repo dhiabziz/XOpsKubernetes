@@ -6,6 +6,11 @@ use app\core\Application;
 use app\controllers\HomeController;
 use app\controllers\AuthController;
 
+
+if (!session_id()) {
+    session_start();
+};
+
 $config = [
     'db' => [
         'username' => $_ENV['MYSQL_USER'],
@@ -21,6 +26,7 @@ $app = new Application($config, __DIR__);
 $app->router->get('/', HomeController::class, 'index');
 $app->router->get('/search', HomeController::class, 'search');
 $app->router->get('/login', AuthController::class, 'loginPage');
+$app->router->post('/login', AuthController::class, 'login');
 $app->router->get('/register', AuthController::class, 'registerPage');
 
 $app->run();

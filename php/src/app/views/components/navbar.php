@@ -26,7 +26,6 @@ function isNavActive($url) {
     <nav class="nav container">
         <div class="nav__left">
             <img src="favicon.ico" href="index.html" class="nav__logo" />
-
             <div class="search-container">
                 <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.63-5.11A7.5 7.5 0 1110.75 3.75a7.5 7.5 0 017.5 7.5z"/>
@@ -49,10 +48,12 @@ function isNavActive($url) {
         </ul>
 
         <?php if ($hasLoggedIn) {?>
-            <button class="btn">Keluar</button>
+            <button class="btn logout-btn">Keluar</button>
         <?php } else {?>
             <div class="auth-container">
-                <button class="btn">Masuk</button>
+                <a href="/login">
+                    <button class="btn">Masuk</button>
+                </a>
                 <a href="/register">
                     <button class="btn">Daftar</button>
                 </a>
