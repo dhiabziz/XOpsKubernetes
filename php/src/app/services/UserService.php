@@ -19,20 +19,20 @@ class UserService extends Service
         return $this->userRepository->findUserById($user_id);
     }
 
-    public function createUser(int $user_id, string $email, string $phonenumber, string $password, string $role)
+    public function createUser(int $user_id, string $email, string $password, string $role)
     {
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-        return $this->userRepository->createUser($user_id, $email, $phonenumber, $hashed_password, $role);
+        return $this->userRepository->createUser($user_id, $email, $hashed_password, $role);
     }
 
-    public function getUserByEmailorPhone(string $email, string $phonenumber)
+    public function getUserByEmail(string $email)
     {
-        return $this->userRepository->findUserByEmailorPhone($email, $phonenumber);
+        return $this->userRepository->findUserByEmail($email);
     }
 
-    public function login(string $email, string $phonenumber, string $password, string $role): array
+    public function login(string $email, string $password, string $role): array
     {
-        return $this->userRepository->login($email, $phonenumber, $password, $role);
+        return $this->userRepository->login($email, $password, $role);
     }
     
     public function generateToken($user_id, $secret, $expiresIn)

@@ -24,7 +24,7 @@ class UserRepository extends Repository
         return $this->findOne($sqlQuery, $params);
     }
 
-    public function createUser(int $user_id, string $email, string $phonenumber, string $password, string $role)
+    public function createUser(int $user_id, string $email, string $password, string $role)
     {
         $sqlQuery = "
             INSERT INTO user (user_id, email, phonenumber, password, role)
@@ -33,7 +33,6 @@ class UserRepository extends Repository
         $params = [
             'user_id' => $user_id,
             'email' => $email,
-            'phonenumber' => $phonenumber,
             'password' => $password,
             'role' => $role
         ];
@@ -41,27 +40,25 @@ class UserRepository extends Repository
         return $this->execute($sqlQuery, $params);
     }
 
-    public function findUserByEmailorPhone(string $email, string $phonenumber)
+    public function findUserByEmail(string $email)
     {
         $sqlQuery = "
             SELECT *
             FROM user
             WHERE email = :email
-            OR phomemumber = :phonenumber;
         ";
         $params = [
-            'email' => $email,
-            'phonenumber' => $phonenumber
+            'email' => $email
         ];
 
         $result = $this->findOne($sqlQuery, $params);
         return is_array($result) ? $result : null;
     }
 
-    public function login (string $email, string $phonenumber, string $password, string $role): array
+    public function login (string $email, string $password, string $role): array
     {
         try{
-            $user = $this->findUserByEmailorPhone($email, $phonenumber);
+            $user = $this->findUserByEmail($email);
             if ($user === null) {
                 return ['status'=> 400, 'message'=> 'Email or phone number not found'];
             }

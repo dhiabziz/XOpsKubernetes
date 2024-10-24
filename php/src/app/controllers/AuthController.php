@@ -29,16 +29,16 @@ class AuthController extends Controller
         }
 
         $email = $_POST['email'] ?? '';
-        $phonenumber = $_POST['phonenumber'] ?? '';
         $password = $_POST['password'] ?? '';
+        $role = $_POST['role'] ?? '';
 
-        if (empty($email) && empty($phonenumber)) {
-            echo json_encode(['status' => 400, 'message' => 'Email or phone number required']);
+        if (empty($email)) {
+            echo json_encode(['status' => 400, 'message' => 'Email required']);
             return;
         }
 
         try {
-            $response = $this->userService->login($email, $phonenumber, $password);
+            $response = $this->userService->login($email, $password, $role);
 
             if ($response['status'] === 400) {
                 echo json_encode($response);
