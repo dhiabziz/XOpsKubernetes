@@ -8,6 +8,7 @@ class Router
 {
     public array $routes = [];
 
+
     public function get(string $uri, string $controller, string $callback)
     {
         $this->routes[$uri]['GET'] = [$controller => $callback];

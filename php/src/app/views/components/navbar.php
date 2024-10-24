@@ -109,4 +109,50 @@ function isNavActive($url) {
         </div>
     </div>
 <?php }?>
+
+<?php if ($currentPath === '/history') {?>
+    <div class="filter-container">
+        <div class="dropdown">
+            <button class="filter-button" onClick="toggleDropdown('job-type-dropdown')">
+                Jenis pekerjaan
+                <span class="arrow-down">&#x25BC;</span>
+            </button>
+            <div id="job-type-dropdown" class="dropdown-content">
+                <label><input type="checkbox" value="Full-time"> Full-time</label>
+                <label><input type="checkbox"> Part-time</label>
+                <label><input type="checkbox"> Internship</label>
+                <div class="dropdown-button">
+                    <button class="btn">Filter</button>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <button class="filter-button" onClick="toggleDropdown('location-type-dropdown')">
+                Tipe lokasi
+                <span class="arrow-down">&#x25BC;</span>
+            </button>
+            <div id="location-type-dropdown" class="dropdown-content">
+                <label><input type="checkbox"> On-site</label>
+                <label><input type="checkbox"> Hybrid</label>
+                <label><input type="checkbox"> Remote</label>
+                <div class="dropdown-button">
+                    <button class="btn">Filter</button>
+                </div>
+            </div>
+        </div>
+        <div class="dropdown">
+            <button class="filter-button" onClick="toggleDropdown('date-dropdown')">
+                Waktu diposting
+                <span class="arrow-down">&#x25BC;</span>
+            </button>
+            <div id="date-dropdown" class="dropdown-content"> 
+                <label><input type="radio" name="date" value="asc"> Terurut menaik</label>
+                <label><input type="radio" name="date" value="desc"> Terurut menurun</label>
+                <div class="dropdown-button">
+                    <button class="btn">Urutkan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php }?>
 </header>

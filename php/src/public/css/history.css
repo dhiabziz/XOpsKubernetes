@@ -1,0 +1,123 @@
+.job-container {
+    background-color: #fff;
+    padding: 1.5rem 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 35rem;
+}
+
+.job-card {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.job-card:hover {
+    background-color: #eaf4fa;
+    cursor: pointer;
+}
+
+
+.company-logo {
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-right: 1.6rem;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+}
+
+.job-info {
+    flex-grow: 1;
+}
+
+.job-title {
+    font-size: 1.1rem;
+    color: #0073b1;
+    margin-bottom: 5px;
+}
+
+.job-company {
+    font-size: 0.9rem;
+    color: black;
+}
+
+.joblist-header {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #aeb8d6;
+}
+
+.joblist-header h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.joblist-header p {
+    font-size: 1rem;
+}
+
+.home-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.loading-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.loading-container p {
+    text-align: center;
+}
+
+.edit-lowongan-container {
+    display: flex;
+    gap: 1rem;
+}
+
+.delete {
+    border-color: #c83a3a;
+    color: #c83a3a;
+}
+
+.delete:hover {
+    background-color: #c83a3a;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.tags {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+.tag {
+    background-color: #f0f0f0;
+    color: #787676;
+    padding: 0.4rem 0.7rem;
+    border-radius: 2px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.tag:hover {
+    background-color: #e0e0e0;
+}
+
+.home-job-tags {
+    margin-bottom: 0rem;
+}
+
+.home-job-tags .tag {
+    padding: 0.2rem 0.5rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+}

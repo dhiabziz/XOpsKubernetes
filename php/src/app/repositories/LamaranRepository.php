@@ -61,4 +61,29 @@ class LamaranRepository extends Repository
         $sqlQuery = $sqlQuery . $selection . ';';
         return $this->findAll($sqlQuery, $params);
     }
+
+    public function isUserMelamar(int $user_id, int $lowongan_id) {
+        $sqlQuery = "
+            SELECT *
+            FROM lamaran
+            WHERE user_id = :user_id AND lowongan_id = :lowongan_id;
+        ";
+    
+        $params = [
+            'lowongan_id' => $lowongan_id,
+            'user_id' => $user_id,
+        ];
+    
+        //echo implode(',', $this->findOne($sqlQuery, $params)) ;
+        if(($this->findOne($sqlQuery, $params))){
+            //echo 'FALSEEEEEEEE';
+            return FALSE;
+        }
+        else{
+            //echo "TRUEEEEEEEEE";
+            return TRUE;
+        }
+        
+    }
+    
 }
