@@ -112,8 +112,20 @@ class AuthController extends Controller
             $role = $_POST['role'];
 
             $this->userService->createUser($user_id, $email, $password, $role);
-            header('Location: /login');
-        }
+            
+            $credentials = [
+                'email' => $email,
+                'password' => $password,
+                'role' => $role
+            ];
+
+            // Perform login with the provided credentials
+            $this->userService->login($credentials);
+
+            // Redirect the user after login
+            header('Location: /');
+            exit();  // Ensure script stops after redirection
+            }
 
         $this->render('register');
     }

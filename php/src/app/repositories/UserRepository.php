@@ -72,9 +72,9 @@ class UserRepository extends Repository
             $this->setTokenCookies($accessToken, $refreshToken);
 
             if ($user['role'] === 'jobseeker') {
-                header('Location: /jobseeker-home');
+                header('Location: /');
             } else if ($user['company'] === 'company') {
-                header('Location: /company-home');
+                header('Location: /');
             } 
             return ['status'=> 200,'message'=> 'Login successful', 'access_token'=> $accessToken,'refresh_token'=> $refreshToken];
         } catch (\Exception $e) {
