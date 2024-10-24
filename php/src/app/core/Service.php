@@ -2,6 +2,8 @@
 
 namespace app\core;
 
+use app\exceptions\BadRequestException;
+
 class Service
 {
     public function checkRequiredFields(array $data, array $fields)
@@ -13,5 +15,13 @@ class Service
             }
         }
         return $emptyFields;
+    }
+
+    public function handleInputErrors(array $errors)
+    {
+        if (!empty($errors))
+        {
+            throw new BadRequestException("Invalid Input", true, ['error' => $errors]);
+        }
     }
 }

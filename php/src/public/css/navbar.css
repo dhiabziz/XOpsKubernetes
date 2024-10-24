@@ -194,3 +194,12 @@
     display: flex;
     justify-content: center;
 }
+
+.logout-btn {
+    border-color: #c13131;
+    color: #c13131;
+}
+
+.logout-btn:hover {
+    background-color: #c13131;
+}
