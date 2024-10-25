@@ -10,12 +10,13 @@ if (empty($data)) {
 
 foreach ($data as $lowongan)
 {
-    $lowonganId = $lowongan['lowonganId'];
-    $jobTitle = $lowongan['jobTitle'];
-    $company = $lowongan['company'];
-    $createdAt = $lowongan['createdAt'];
-    $locationType = $lowongan['locationType'];
-    $jobType = $lowongan['jobType'];
+    $lowonganId = $lowongan['lowongan_id'];
+    $jobTitle = $lowongan['posisi'];
+    $company = $lowongan['nama']; 
+    $createdAt = $lowongan['created_at'];
+    $locationType = $lowongan['jenis_lokasi'];
+    $jobType = $lowongan['jenis_pekerjaan'];
+    $status = $lowongan['status'];
 
     $html = <<<"EOT"
     <a href="lowongan/$lowonganId">
@@ -27,6 +28,7 @@ foreach ($data as $lowongan)
                 <div class="tags home-job-tags">
                     <span class="tag">$jobType</span>
                     <span class="tag">$locationType</span>
+                    <span class="tag">Status: $status</span>
                 </div>
                 <p class="created-at">Diposting pada $createdAt</p>
             </div>'

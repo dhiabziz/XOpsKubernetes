@@ -30,42 +30,24 @@ class HistoryController extends Controller {
         
         $role = $this->userService->getCurrentRole();
 
-        if ($role === 'company') {
-            $result = $this->lowonganService->getLowonganByUserId(intval($_SESSION['user_id']));
-        }
-        else {
-            $result = $this->lowonganService->getLowongan();
-        }
-
-        $data = $this->lowonganData($result);
+        $data = $this->lowonganData();
 
         $this->render('index', $data);
     }
 
-    public function lowonganData(array $result)
+    public function lowonganData()
     {
-        $data = [];
+       
+        $data = $this->lamaranService->isUserMelamar($_SESSION['user_id']);
 
-        foreach ($result as $row)
+
+        foreach ($data as $row)
         {
-            // echo $_SESSION['user_id'];
-            // echo $row['lowongan_id'];
-
-            if($this->lamaranService->isUserMelamar($_SESSION['user_id'], $row['lowongan_id'])){
-
-                $lowongan['lowonganId'] = $row['lowongan_id'];
-                $lowongan['jobTitle'] = $row['posisi'];
-                $lowongan['jobType'] = $row['jenis_pekerjaan'];
-                $lowongan['locationType'] = ucfirst($row['jenis_lokasi']);
+        
                 $createdAt = new \DateTime($row['created_at']);
-                $lowongan['createdAt'] = $createdAt->format('M d, Y g:i A');
-    
-                $company = $this->userService->getUserById($row['company_id']);
-                $lowongan['company'] = $company['nama'];
-    
-                $data[] = $lowongan;
-            }
+                $row['created_at'] = $createdAt;
         }
+        
 
         return $data;
     }

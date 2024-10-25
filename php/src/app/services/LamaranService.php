@@ -28,7 +28,7 @@ class LamaranService extends Service
         return $this->lamaranRepository->getLamaran($options);
     }
 
-    public function isUserMelamar(int $user_id, int $lowongan_id) {
-        return $this->lamaranRepository->isUserMelamar($user_id, $lowongan_id);
+    public function isUserMelamar(int $user_id) {
+        return $this->lamaranRepository->isUserMelamar($user_id);
     }
 }
