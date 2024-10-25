@@ -35,6 +35,18 @@ class UserRepository extends Repository
         return $this->execute($sqlQuery, $params);
     }
 
+    public function getUserData(int $user_id){
+        $sqlQuery = "
+            SELECT * FROM user WHERE user_id = :user_id;
+        ";
+        $params = [
+            'user_id' => $user_id,
+        ];
+
+        // print_r($this->findOne($sqlQuery, $params));
+        return $this->findOne($sqlQuery, $params);
+    }
+
     public function findUserByEmail(string $email)
     {
         $sqlQuery = "

@@ -12,7 +12,7 @@ class Database
         $username = $config['username'] ?? '';
         $password = $config['password'] ?? $config['rootPassword'] ?? '';
         $db_name = $config['database'] ?? 'linkinpurrydb';
-        $host = $config['host'] ?? 'localhost';
+        $host = $config['host'] ?? '127.0.0.1';
         $port = $config['port'] ?? '3306';        
         $dsn = "mysql:dbname=$db_name;host=$host;port=$port;";
 

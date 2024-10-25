@@ -6,6 +6,7 @@ use app\core\Application;
 use app\controllers\HomeController;
 use app\controllers\AuthController;
 use app\controllers\LowonganController;
+use app\controllers\ProfileController;
 
 if (!session_id()) {
     session_start();
@@ -24,6 +25,7 @@ $config = [
 
 $app = new Application($config, __DIR__);
 $app->router->get('/', HomeController::class, 'index');
+$app->router->get('/profile', ProfileController::class, 'index');
 $app->router->get('/search', HomeController::class, 'search');
 $app->router->get('/login', AuthController::class, 'loginPage');
 $app->router->post('/login', AuthController::class, 'login');
