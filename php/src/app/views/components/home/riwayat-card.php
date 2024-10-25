@@ -28,10 +28,12 @@ foreach ($data as $lowongan)
                 <div class="tags home-job-tags">
                     <span class="tag">$jobType</span>
                     <span class="tag">$locationType</span>
-                    <span class="tag">Status: $status</span>
                 </div>
                 <p class="created-at">Diposting pada $createdAt</p>
-            </div>'
+            </div>
+            <div class="tag">$status
+            </div>
+
 EOT;
 
     if ($role === 'company') {
