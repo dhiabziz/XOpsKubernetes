@@ -49,3 +49,7 @@ button:hover {
     color: #fff;
     transition: all 0.3s ease;
 }
+
+form {
+    margin-top: 1.8rem;
+}

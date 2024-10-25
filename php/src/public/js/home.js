@@ -126,8 +126,8 @@ searchButton.addEventListener('click', updateAutoScrollText);
 
 window.addEventListener('scroll', () => {
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight) {
-        debouncedLoadContent(currentPage);
         currentPage++;
+        debouncedLoadContent(currentPage);
     }
 })
 

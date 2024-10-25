@@ -27,6 +27,7 @@ class LamaranRepository extends Repository
         $sqlQuery = "
             SELECT *
             FROM lamaran
+            JOIN user ON user.user_id = lamaran.user_id
             WHERE lowongan_id = :lowongan_id;
         ";
 
@@ -34,7 +35,7 @@ class LamaranRepository extends Repository
             'lowongan_id' => $lowongan_id
         ];
 
-        return $this->findOne($sqlQuery, $params);
+        return $this->findAll($sqlQuery, $params);
     }
 
     public function getLamaran(array $params)
@@ -48,17 +49,18 @@ class LamaranRepository extends Repository
             return $this->findAll($sqlQuery);
         }
 
-        $selection = "WHERE ";
+        $selection = "WHERE (";
         $firstKey = array_key_first($params);
         $selection .= $firstKey . " = :" . $firstKey;
 
-        array_shift($params);
-
         foreach ($params as $key => $value) {
-            $selection = " AND " . $key . " = :" . $key;
+            if ($key !== $firstKey) {
+                $selection .= " AND " . $key . " = :" . $key;
+            }
         }
 
-        $sqlQuery = $sqlQuery . $selection . ';';
+        $sqlQuery = $sqlQuery . $selection . ');';
+
         return $this->findAll($sqlQuery, $params);
     }
 }

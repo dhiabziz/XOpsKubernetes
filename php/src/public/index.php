@@ -28,6 +28,10 @@ $app->router->get('/search', HomeController::class, 'search');
 $app->router->get('/login', AuthController::class, 'loginPage');
 $app->router->post('/login', AuthController::class, 'login');
 $app->router->get('/register', AuthController::class, 'registerPage');
+$app->router->get('/logout', AuthController::class, 'logout');
 $app->router->get('/lowongan/:id', LowonganController::class, 'index');
+$app->router->get('/lowongan/:id/edit', LowonganController::class, 'editPage');
+$app->router->post('/lowongan/:id/edit', LowonganController::class, 'edit');
+$app->router->get('/lowongan/:id/delete', LowonganController::class, 'delete');
 
 $app->run();

@@ -6,6 +6,8 @@ include_once Application::$BASE_PATH . '/../app/views/components/navbar.php';
 
 $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';
 
+extract($data)
+
 ?>
 <div class="card">
     <div class="company-logo">
@@ -13,16 +15,17 @@ $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';
     </div>
     <div class="job-card-header">  
         <div class="job-details">
-        <h2>Lead Software Engineer</h2>
-        <p class="company-name">Microsoft <span>• Post terakhir diubah pada 18 Oktober 2021</span></p>
-        <div class="tags">
-            <span class="tag">Hybrid</span>
-            <span class="tag">Full-time</span>
-            <span class="tag">Remote</span>
-        </div>
+            <h2><?= $lowongan['posisi'] ?></h2>
+            <p class="company-name"><?= $company['nama'] ?><span> • <?= $companyDetails['lokasi'] ?></span></p>
+            <div class="tags">
+                <span class="tag"><?= ucfirst($lowongan['jenis_lokasi']) ?></span>
+                <span class="tag"><?= ucfirst($lowongan['jenis_pekerjaan']) ?></span>
+                <span class="tag"><?= $lowongan['is_open'] ? 'Dibuka' : 'Ditutup' ?></span>
+            </div>
         </div>
     </div>
     <div class="action-container">
+        <?php if ($role === 'jobseeker' && $lowongan['is_open'] && !isset($lamaran)) {?>
         <div class="cta-container">
             <button class="nav__btn apply-btn">
                 <svg class="apply-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#0073b1">
@@ -33,9 +36,21 @@ $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';
                 Lamar
             </button>
         </div>
-        <span>Diposting pada 18 Oktober 2021</span>
+        <?php } elseif ($role === 'company' && $lowongan['company_id'] === $_SESSION['user_id']) {?>
+        <div class="edit-lowongan-container">
+            <a href="/lowongan/<?= $lowongan['lowongan_id'] ?>/edit">
+                <button class="btn">✎ Edit</button>
+            </a>
+            <button id="delete-lowongan" class="btn delete">🗑 Hapus</button>
+        </div>
+        <?php }?>
+        <div class="lowongan-date-details">
+            <span>Diposting pada: <?= $lowongan['created_at'] ?></span>
+            <span>Terakhir diubah: <?= $lowongan['updated_at'] ?></span>
+        </div>
     </div>
 </div>
+<?php if ($role === 'jobseeker' && isset($lamaran)) {?>
 <div class="card">
     <div class="job-card-header">  
         <h3>Lampiran</h3>
@@ -43,29 +58,68 @@ $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';
     <div class="job-activity attachment-container">
         <div class="attachment">
             <img class="attachment-icon" src="/assets/icons/pdf-icon.png" alt="">
-            <a class="attachment-file" href="">CV.pdf</a>
+            <a class="attachment-file" href=""><?= basename($lamaran['cv_path']) ?></a>
         </div>
+        <?php if (isset($lamaran['video_path'])) {?>
         <div class="attachment">
             <img class="attachment-icon" src="/assets/icons/mp4-icon.png" alt="">
-            <a class="attachment-file" href="">Video Perkenalan.pdf</a>
+            <a class="attachment-file" href=""><?= basename($lamaran['video_path']) ?></a>
         </div>
+        <?php } ?>
     </div>
 </div>
 <div class="card">
     <div class="job-card-header">  
-        <h3>Status: <span class="apply-status">Accepted</span></h3>
+        <h3>Status: <span class="apply-status"><?= ucfirst($lamaran['status']) ?></span></h3>
     </div>
     <div class="job-activity">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        <?= $lamaran['status_reason'] ?>
     </div>
 </div>
+<?php } elseif ($role === 'company') { ?>
+<div class="card">
+    <div class="job-card-header">  
+        <h3>Daftar Lamaran</h3>
+    </div>
+    <div class="job-activity attachment-container">
+        <?php if (isset($lamaran)) { ?>
+            <?php foreach ($lamaran as $row) { ?>
+                <a class="attachment-file" href="">
+                <div class="attachment">
+                    <img class="attachment-icon" src="/assets/icons/user.png" alt="">
+                    <?= $row['nama'] ?>
+                    <h3><span class="apply-status"><?= ucfirst($row['status']) ?></span></h3>
+                </div>
+                </a>
+            <?php } ?>
+        <?php } ?>
+    </div>
+</div>
+<?php } ?>
 <div class="card">
     <div class="job-card-header">  
         <h3>Tentang Lowongan</h3>
     </div>
     <div class="job-activity">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        <div class="job-description">
+            <?= html_entity_decode($lowongan['deskripsi']) ?>
+        </div>
     </div>
 </div>
+<dialog id="confirmation-modal">
+    <div class="card modal-container">
+        <h2>Konfirmasi</h2>
+        <p>Apakah anda yakin ingin menghapus lowongan?</p>
+        <div class="controls">
+            <button id="close-btn">
+                Tidak
+            </button>
+            <button id="confirm-btn">
+                Iya
+            </button>
+        </div>
+    </div>
+</dialog>
 
-<!-- <script defer src="/js/home.js"></script> -->
+<script defer src="/js/update.js"></script>
+<script defer src="/js/form-handler.js"></script>

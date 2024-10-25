@@ -4,11 +4,13 @@ namespace app\controllers;
 
 use app\core\Application;
 use app\core\Controller;
+use app\core\Request;
+use app\exceptions\BaseException;
 use app\services\LowonganService;
 use app\services\UserService;
 use app\services\LamaranService;
 use app\exceptions\NotFoundException;
-
+use app\middlewares\CompanyMiddleware;
 
 class LowonganController extends Controller
 {
@@ -22,10 +24,13 @@ class LowonganController extends Controller
         $this->lowonganService = new LowonganService();
         $this->userService = new UserService();
         $this->lamaranService = new LamaranService();
+        $this->middlewares = [
+            'editPage' => CompanyMiddleware::class
+        ];
     }
 
     public function index()
-    {
+    {   
         $data = [];
 
         $lowonganId = $this->getLowonganIdFromRequest();
@@ -33,18 +38,31 @@ class LowonganController extends Controller
         $company = $this->userService->getUserById($lowongan['company_id']);
         $companyDetails = $this->userService->getCompanyDetailByUserId($lowongan['company_id']);
 
-        // if ($this->userService->getCurrentRole() === 'jobseeker')
-        // {
-        //     $lampiran = $this->lamaranService->getLamaran(['']);
-        // }
-
         $data['lowongan'] = $lowongan;
+        $createdAt = new \DateTime($lowongan['created_at']);
+        $updatedAt = new \DateTime($lowongan['updated_at']);
+        $data['lowongan']['created_at'] = $createdAt->format('M d, Y g:i A');
+        $data['lowongan']['updated_at'] = $updatedAt->format('M d, Y g:i A');
+
         $data['company'] = $company;
         $data['companyDetails'] = $companyDetails;
 
-        
-        
-        return $this->render('index');
+        if ($this->userService->getCurrentRole() === 'jobseeker') {
+            $userId = $_SESSION['user_id'];
+            $lamaran = $this->lamaranService->getLamaran(['lowongan_id' => $lowonganId, 'user_id' => $userId]);
+            if (!empty($lamaran)) {
+                $data['lamaran'] = $lamaran[0];
+            }
+        }
+        elseif ($this->userService->getCurrentRole() === 'company') {
+            $userId = $_SESSION['user_id'];
+            $lamaran = $this->lamaranService->getLamaranByLowonganId($lowonganId);
+            if (!empty($lamaran)) {
+                $data['lamaran'] = $lamaran;
+            }
+        }
+
+        return $this->render('index', $data);
     }
 
     public function getLowonganIdFromRequest()
@@ -56,5 +74,32 @@ class LowonganController extends Controller
         }
 
         return $lowonganId;
+    }
+
+    public function editPage()
+    {
+        $data = [];
+        
+        $lowonganId = $this->getLowonganIdFromRequest();
+        $lowongan = $this->lowonganService->getLowonganByLowonganId($lowonganId);
+        $data['lowongan'] = $lowongan;
+
+        $this->render('edit', $data);
+    }
+
+    public function edit(Request $request)
+    {
+        $data = $request->getBody();
+        $lowongan = $data['lowongan'];
+
+        $data['lowongan_id'] = $this->getLowonganIdFromRequest();
+
+        $this->lowonganService->updateLowongan($data);
+    }
+
+    public function delete()
+    {
+        $lowonganId = $this->getLowonganIdFromRequest();
+        $this->lowonganService->deleteLowongan($lowonganId);
     }
 }

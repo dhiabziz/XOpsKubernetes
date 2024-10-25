@@ -181,3 +181,162 @@ body {
   .attachment-file {
     font-size: 1.1rem;
   }
+
+  .lowongan-date-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+.edit-lowongan-container {
+  display: flex;
+  gap: 1rem;
+}
+
+.delete {
+    border-color: #c83a3a;
+    color: #c83a3a;
+}
+
+.delete:hover {
+    background-color: #c83a3a;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #555;
+}
+
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  color: #333;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #007BFF;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.save-btn {
+  display: block;
+  width: 100%;
+  background-color: #0077bf;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.3s;
+}
+
+.save-btn:hover {
+  background-color: #0056b3;
+}
+
+#editor-container {
+  background-color: whitesmoke;
+}
+
+#quillEditor {
+  height: 180px;
+  overflow: auto;
+}
+
+.job-description {
+  display: flex;
+  flex-direction: column;
+}
+
+.job-description, .job-description * {
+  color:#555;
+  list-style: disc;
+  display: flex;
+}
+
+.form-group-column {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.form-group-column .form-group {
+  flex-grow: 1;
+  text-align: left;
+}
+
+::backdrop {
+  background: linear-gradient(rgba(0,0,0,0,7), rgba(0,0,0,0,8));
+}
+
+.modal-container {
+  position: fixed;
+  top: 35%;
+  left: 35%;
+}
+
+dialog {
+  box-sizing: border-box;
+  width: calc(100% - 1em);
+  max-width: 400px;
+  border: none;
+  text-align: center;
+  background-color: transparent;
+}
+
+dialog h2 {
+  margin-bottom: 0.5em;
+  color: #111;
+}
+
+dialog p {
+  margin-bottom: 1.25em;
+  color: #555;
+  padding: 0 0.5em;
+  font-size: 1.2rem;
+}
+
+dialog .controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+  margin-bottom: 0.5em;
+}
+
+dialog .controls button {
+  padding: 0.75em;
+  cursor: pointer;
+  background: #0077b7;
+  outline: none;
+  border: 1px solid #0077b7;
+  border-radius: 5px;
+  color: #ddd;
+  font-size: 0.9em;
+}
+
+dialog .controls button#close-btn {
+  background: transparent;
+  color: #0077b7;
+}

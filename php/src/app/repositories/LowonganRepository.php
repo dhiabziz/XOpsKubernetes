@@ -2,6 +2,7 @@
 
 namespace app\repositories;
 use app\core\Repository;
+use app\exceptions\BaseException;
 
 class LowonganRepository extends Repository
 {
@@ -118,5 +119,45 @@ class LowonganRepository extends Repository
 
         $sqlQuery = $sqlQuery . $searchCond . $sortCond . $limitCond . ";";
         return $this->findAll($sqlQuery);
+    }
+
+    public function updateLowongan(array $data)
+    {
+        $sqlQuery = "UPDATE lowongan";
+        
+        $updateCond = " SET 
+            posisi = :posisi,
+            is_open = :is_open,
+            jenis_pekerjaan = :jenis_pekerjaan,
+            jenis_lokasi = :jenis_lokasi,
+            deskripsi = :deskripsi";
+
+        $selectCond = " WHERE lowongan_id = :lowongan_id";
+
+        $params = [
+            'posisi' => $data['posisi'],
+            'is_open' => $data['is_open'],
+            'jenis_pekerjaan' => $data['jenis_pekerjaan'],
+            'jenis_lokasi' => $data['jenis_lokasi'],
+            'deskripsi' => $data['deskripsi'],
+            'lowongan_id' => $data['lowongan_id'],
+        ];
+
+        $sqlQuery = $sqlQuery . $updateCond . $selectCond . ";";
+
+        $this->save($sqlQuery, $params);
+    }
+
+    public function deleteLowonganById(int $lowonganId)
+    {
+        $sqlQuery = "DELETE FROM lowongan";
+        $deleteCond = " WHERE lowongan_id = :lowongan_id";
+
+        $params = [
+            'lowongan_id' => $lowonganId
+        ];
+
+        $sqlQuery = $sqlQuery . $deleteCond . ';';
+        $this->save($sqlQuery, $params);
     }
 }

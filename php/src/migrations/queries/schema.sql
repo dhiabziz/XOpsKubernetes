@@ -19,11 +19,11 @@ CREATE TABLE lowongan (
     company_id INT(11) NOT NULL,
     posisi VARCHAR(50) NOT NULL,
     deskripsi TEXT DEFAULT NULL,
-    jenis_pekerjaan VARCHAR(30) DEFAULT NULL,
+    jenis_pekerjaan ENUM('part-time', 'full-time', 'internship') NOT NULL,
     jenis_lokasi ENUM('on-site', 'hybrid', 'remote') NOT NULL,
     is_open BOOLEAN DEFAULT TRUE,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 
     FOREIGN KEY (company_id) REFERENCES user(user_id) ON DELETE CASCADE
 );

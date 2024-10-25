@@ -66,7 +66,7 @@ class Router
             }
         }
         
-        throw new NotFoundException("No such route found.");
+        throw new NotFoundException($request->getPath());
     }
 
     /**
@@ -85,6 +85,6 @@ class Router
             $middleware->execute();
         }
 
-        return call_user_func_array([$controller, $method], $request->getPathParams());
+        return call_user_func([$controller, $method], $request);
     }
 }

@@ -14,8 +14,8 @@ foreach ($data as $lowongan)
     $jobTitle = $lowongan['jobTitle'];
     $company = $lowongan['company'];
     $createdAt = $lowongan['createdAt'];
-    $locationType = $lowongan['locationType'];
-    $jobType = $lowongan['jobType'];
+    $locationType = ucfirst($lowongan['locationType']);
+    $jobType = ucfirst($lowongan['jobType']);
 
     $html = <<<"EOT"
     <a href="lowongan/$lowonganId">

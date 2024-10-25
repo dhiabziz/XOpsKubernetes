@@ -11,25 +11,23 @@ function handleFormSubmit(formId, url, onSuccess) {
 }
 
 function sendFormSubmit(form, url, onSuccess) {
-    const formData = new FormData(form);
-    const xhr = new XMLHttpRequest();
-
-    xhr.open("post", url, true);
-    xhr.onload = function () {
-        if (xhr.status === 200) {
-            onSuccess(xhr.responseText);
-        } else if (xhr.status >= 400 && xhr.status < 600) {
-            try {
-                const jsonResponse = JSON.parse(xhr.responseText);
-                updateErrorFields(jsonResponse);
-            } catch (error) {
-                console.error("Error parsing JSON response:", error);
-                handleFormError("An error occurred while processing your request.");
-            }
+    var formData = new FormData(form);
+                
+    fetch(url, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.text())
+    .then(data => {
+        if (data.includes('error')) {
+            alert('An error occurred: ' + data);
+        } else {
+            onSuccess(data);
         }
-    };
-
-    xhr.send(formData);
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
 }
 
 function updateErrorFields(response) {
@@ -51,11 +49,19 @@ function updateErrorFields(response) {
     }
 }
 
-// function handleFormError(errorMessage) {
-//     console.error('Error:', errorMessage);
-//     const errorContainer = document.querySelector('#errorContainer');
-//     if (errorContainer) {
-//         errorContainer.innerHTML = errorMessage;
-//         errorContainer.style.display = 'block';
-//     }
+
+// const options = {
+//     placeholder: 'Waiting for your precious content',
+//     theme: 'snow'
+//   };
+  
+// const quill = new Quill('#quillEditor', options);
+// const textarea = document.querySelector('#hiddenArea');
+// const submitBtn = document.querySelector("#confirm-btn");
+
+// if (textarea && submitBtn) {
+//     document.querySelector('#hiddenArea');
+//     submitBtn.addEventListener("click", (e) => {
+//         textarea.value = quill.root.innerHTML;
+//     });
 // }

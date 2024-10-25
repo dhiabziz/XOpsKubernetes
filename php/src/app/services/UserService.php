@@ -83,4 +83,10 @@ class UserService extends Service
     {
         return isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';
     }
+
+    public function logout() {
+        unset($_SESSION['user_id']);
+        unset($_SESSION['username']);
+        unset($_SESSION['role']);
+    }
 }

@@ -47,4 +47,10 @@ class AuthController extends Controller
 
         $this->render('register');
     }
+
+    public function logout() {
+        $this->userService->logout();
+        Application::$app->response->redirect('/login');
+        exit;
+    }
 }

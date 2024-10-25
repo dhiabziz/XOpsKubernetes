@@ -3,6 +3,7 @@
 namespace app\core;
 
 use PDO;
+use app\exceptions\BaseException;
 
 class Repository
 {
@@ -14,14 +15,32 @@ class Repository
     }
 
     public function execute(string $sqlQuery, array $params = []) 
-    {
+    {   
+        $tes = '';
         $statement = $this->connection->prepare($sqlQuery);
         foreach ($params as $key => $value) {
             $bindType = $this->getBindType($value);
-            $statement->bindParam(":$key", $value, $bindType);
+            $statement->bindValue(":$key", $value, $bindType);
+            $tes .= $key . ' = ' . $value . ' ';
+        }
+        
+        try {
+            $statement->execute();
+        } catch (\PDOException $e) {
+            throw new BaseException(500, $e->getMessage(), false, []);
+            return false;
         }
 
-        $statement->execute();
+        $errorInfo = $statement->errorInfo();
+
+        // throw new BaseException(500, $sqlQuery . '\n' . $tes, false, []);
+
+        // if ($errorInfo[0] !== '00000') {  // '00000' means success in SQLSTATE
+        //     throw new BaseException(500, $errorInfo[2], false, []);   // Display the specific error message
+        // } else {
+        //     throw new BaseException(500, 'haha', false, []);
+        // }
+
         return $statement;
     }
 

@@ -110,7 +110,7 @@ CREATE TABLE `lamaran` (
   KEY `lowongan_id` (`lowongan_id`),
   CONSTRAINT `lamaran_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`user_id`) ON DELETE CASCADE,
   CONSTRAINT `lamaran_ibfk_2` FOREIGN KEY (`lowongan_id`) REFERENCES `lowongan` (`lowongan_id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -120,16 +120,17 @@ CREATE TABLE `lamaran` (
 LOCK TABLES `lamaran` WRITE;
 /*!40000 ALTER TABLE `lamaran` DISABLE KEYS */;
 INSERT INTO `lamaran` VALUES
-(1,1,1,'files/cv1.pdf','files/video1.mp4','waiting',NULL,'2024-10-19 08:46:59'),
-(2,2,2,'files/cv2.pdf',NULL,'waiting',NULL,'2024-10-19 08:46:59'),
-(3,3,3,'files/cv3.pdf','files/video3.mp4','waiting',NULL,'2024-10-19 08:46:59'),
-(4,4,4,'files/cv4.pdf',NULL,'waiting',NULL,'2024-10-19 08:46:59'),
-(5,9,5,'files/cv5.pdf','files/video5.mp4','waiting',NULL,'2024-10-19 08:46:59'),
-(6,10,6,'files/cv6.pdf',NULL,'waiting',NULL,'2024-10-19 08:46:59'),
-(7,1,7,'files/cv7.pdf','files/video7.mp4','accepted','Great qualifications.','2024-10-19 08:46:59'),
-(8,2,8,'files/cv8.pdf',NULL,'rejected','Not a good fit.','2024-10-19 08:46:59'),
-(9,3,9,'files/cv9.pdf','files/video9.mp4','waiting',NULL,'2024-10-19 08:46:59'),
-(10,4,10,'files/cv10.pdf',NULL,'waiting',NULL,'2024-10-19 08:46:59');
+(1,1,1,'files/cv1.pdf','files/video1.mp4','waiting',NULL,'2024-10-01 03:00:00'),
+(2,2,1,'files/cv2.pdf',NULL,'waiting',NULL,'2024-10-02 04:15:00'),
+(3,2,2,'files/cv2.pdf',NULL,'accepted','Your qualifications are impressive and align well with our requirements, making you a strong candidate for the position.','2024-10-03 02:30:00'),
+(4,3,3,'files/cv3.pdf','files/video3.mp4','waiting',NULL,'2024-10-04 07:45:00'),
+(5,4,4,'files/cv4.pdf',NULL,'waiting',NULL,'2024-10-05 01:20:00'),
+(6,9,5,'files/cv5.pdf','files/video5.mp4','waiting',NULL,'2024-10-06 09:00:00'),
+(7,10,6,'files/cv6.pdf',NULL,'waiting',NULL,'2024-10-07 05:30:00'),
+(8,1,7,'files/cv7.pdf','files/video7.mp4','accepted','Your qualifications are impressive and align well with our requirements, making you a strong candidate for the position.','2024-10-08 03:05:00'),
+(9,2,8,'files/cv8.pdf',NULL,'rejected','After careful consideration, we believe your experience does not fully match the specific needs of our team at this time.','2024-10-09 08:20:00'),
+(10,3,9,'files/cv9.pdf','files/video9.mp4','waiting',NULL,'2024-10-10 02:50:00'),
+(11,4,10,'files/cv10.pdf',NULL,'waiting',NULL,'2024-10-11 06:35:00');
 /*!40000 ALTER TABLE `lamaran` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -145,11 +146,11 @@ CREATE TABLE `lowongan` (
   `company_id` int(11) NOT NULL,
   `posisi` varchar(50) NOT NULL,
   `deskripsi` text DEFAULT NULL,
-  `jenis_pekerjaan` varchar(30) DEFAULT NULL,
+  `jenis_pekerjaan` enum('part-time','full-time','internship') NOT NULL,
   `jenis_lokasi` enum('on-site','hybrid','remote') NOT NULL,
   `is_open` tinyint(1) DEFAULT 1,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`lowongan_id`),
   KEY `company_id` (`company_id`),
   CONSTRAINT `lowongan_ibfk_1` FOREIGN KEY (`company_id`) REFERENCES `user` (`user_id`) ON DELETE CASCADE
@@ -163,16 +164,16 @@ CREATE TABLE `lowongan` (
 LOCK TABLES `lowongan` WRITE;
 /*!40000 ALTER TABLE `lowongan` DISABLE KEYS */;
 INSERT INTO `lowongan` VALUES
-(1,5,'Software Engineer','Developing scalable software solutions.','Full-time','on-site',1,'2024-10-19 08:46:47','2024-10-19 08:46:47'),
-(2,5,'Data Scientist','Analyze large datasets to drive business decisions.','Full-time','hybrid',1,'2024-10-19 08:46:47','2024-10-19 08:46:47'),
-(3,6,'Product Manager','Lead product development and lifecycle.','Full-time','remote',1,'2024-10-19 08:46:47','2024-10-19 08:46:47'),
-(4,9,'UX Designer','Design user interfaces and experiences.','Full-time','on-site',1,'2024-10-19 08:46:47','2024-10-19 08:46:47'),
-(5,7,'DevOps Engineer','Automate cloud infrastructure.','Contract','hybrid',1,'2024-10-19 08:46:47','2024-10-19 08:46:47'),
-(6,7,'Marketing Specialist','Drive digital marketing campaigns.','Full-time','remote',1,'2024-10-19 08:46:47','2024-10-19 08:46:47'),
-(7,8,'QA Engineer','Test and ensure the quality of software.','Part-time','on-site',1,'2024-10-19 08:46:47','2024-10-19 08:46:47'),
-(8,1,'Frontend Developer','Build user-friendly web interfaces.','Full-time','hybrid',1,'2024-10-19 08:46:47','2024-10-19 08:46:47'),
-(9,6,'Backend Developer','Develop server-side logic and APIs.','Contract','remote',1,'2024-10-19 08:46:47','2024-10-19 08:46:47'),
-(10,3,'HR Manager','Manage human resources and recruitment.','Full-time','on-site',1,'2024-10-19 08:46:47','2024-10-19 08:46:47');
+(1,5,'Software Engineer','<p><strong>Job Description:</strong> Developing scalable software solutions.</p><p><strong>Requirements:</strong></p><ul><li>Bachelor\'s degree in Computer Science or related field</li><li>Proficiency in languages such as Java, Python, or C#</li><li>Experience with version control systems like Git</li><li>Strong problem-solving skills</li></ul>','full-time','on-site',1,'2024-01-10 02:00:00','2024-01-10 02:00:00'),
+(2,5,'Data Scientist','<p><strong>Job Description:</strong> Analyze large datasets to drive business decisions.</p><p><strong>Requirements:</strong></p><ul><li>Master\'s degree in Data Science or related field</li><li>Strong knowledge of statistical analysis</li><li>Experience with tools like R or Python</li><li>Familiarity with machine learning algorithms</li></ul>','full-time','hybrid',1,'2024-02-15 03:30:00','2024-02-15 03:30:00'),
+(3,6,'Product Manager','<p><strong>Job Description:</strong> Lead product development and lifecycle.</p><p><strong>Requirements:</strong></p><ul><li>Bachelor\'s degree in Business or related field</li><li>Experience in product management</li><li>Excellent communication skills</li><li>Ability to work cross-functionally</li></ul>','full-time','remote',1,'2024-03-05 04:45:00','2024-03-05 04:45:00'),
+(4,9,'UX Designer','<p><strong>Job Description:</strong> Design user interfaces and experiences.</p><p><strong>Requirements:</strong></p><ul><li>Bachelor\'s degree in Design or related field</li><li>Proficiency in design tools like Sketch or Adobe XD</li><li>Strong portfolio</li><li>Experience in user research and usability testing</li></ul>','part-time','on-site',1,'2024-01-20 01:15:00','2024-01-20 01:15:00'),
+(5,7,'DevOps Engineer','<p><strong>Job Description:</strong> Automate cloud infrastructure.</p><p><strong>Requirements:</strong></p><ul><li>Bachelor\'s degree in Computer Science or related field</li><li>Experience with CI/CD tools</li><li>Proficiency in cloud services like AWS or Azure</li><li>Scripting skills in Bash or Python</li></ul>','internship','hybrid',1,'2024-04-01 07:00:00','2024-04-01 07:00:00'),
+(6,7,'Marketing Specialist','<p><strong>Job Description:</strong> Drive digital marketing campaigns.</p><p><strong>Requirements:</strong></p><ul><li>Bachelor’s degree in Marketing or related field</li><li>Experience with SEO/SEM strategies</li><li>Strong analytical skills</li><li>Proficiency in marketing tools like Google Analytics</li></ul>','full-time','remote',1,'2024-02-28 05:00:00','2024-02-28 05:00:00'),
+(7,8,'QA Engineer','<p><strong>Job Description:</strong> Test and ensure the quality of software.</p><p><strong>Requirements:</strong></p><ul><li>Bachelor\'s degree in Computer Science or related field</li><li>Experience with automated testing tools</li><li>Strong attention to detail</li><li>Excellent problem-solving skills</li></ul>','part-time','on-site',1,'2024-03-15 06:30:00','2024-03-15 06:30:00'),
+(8,1,'Frontend Developer','<p><strong>Job Description:</strong> Build user-friendly web interfaces.</p><p><strong>Requirements:</strong></p><ul><li>Bachelor\'s degree in Computer Science or related field</li><li>Proficiency in HTML, CSS, JavaScript, and frameworks like React or Angular</li><li>Strong UI/UX sensibility</li></ul>','full-time','hybrid',1,'2024-01-25 09:45:00','2024-01-25 09:45:00'),
+(9,6,'Backend Developer','<p><strong>Job Description:</strong> Develop server-side logic and APIs.</p><p><strong>Requirements:</strong></p><ul><li>Bachelor\'s degree in Computer Science or related field</li><li>Experience with server-side languages like Node.js or Ruby on Rails</li><li>Knowledge of database management</li><li>Strong analytical skills</li></ul>','internship','remote',1,'2024-02-10 08:15:00','2024-02-10 08:15:00'),
+(10,3,'HR Manager','<p><strong>Job Description:</strong> Manage human resources and recruitment.</p><p><strong>Requirements:</strong></p><ul><li>Bachelor\'s degree in Human Resources or related field</li><li>Experience in HR management</li><li>Strong interpersonal skills</li><li>Knowledge of employment laws and regulations</li></ul>','full-time','on-site',1,'2024-03-20 10:00:00','2024-03-20 10:00:00');
 /*!40000 ALTER TABLE `lowongan` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -223,4 +224,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2024-10-19 15:48:42
+-- Dump completed on 2024-10-25 11:05:39
