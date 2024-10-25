@@ -43,8 +43,8 @@ class UserRepository extends Repository
             'user_id' => $user_id,
         ];
 
-        // print_r($this->findOne($sqlQuery, $params));
-        return $this->findOne($sqlQuery, $params);
+        return $this->findAll($sqlQuery, $params);
+        
     }
 
     public function findUserByEmail(string $email)

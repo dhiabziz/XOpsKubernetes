@@ -15,7 +15,7 @@ class UserService extends Service
     }
 
     public function getUserData(int $user_id){
-        print_r($this->userRepository->getUserData($user_id));
+        // print_r($this->userRepository->getUserData($user_id));
         return $this->userRepository->getUserData($user_id);
     }
 

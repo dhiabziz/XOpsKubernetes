@@ -1,12 +1,11 @@
 .job-container {
     background-color: white;
-    padding: 1.5rem 2rem;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     width: 38rem;
 }
 
-.job-card {
+.profile-card {
     display: flex;
     align-items: flex-start;
     padding: 1rem;
@@ -17,10 +16,7 @@
     transition: all 0.3s ease;
 }
 
-.job-card:hover {
-    background-color: #eaf4fa;
-    cursor: pointer;
-}
+
 
 
 .company-logo {
@@ -31,7 +27,7 @@
     background-color: #e0e0e0;
 }
 
-.job-info {
+.profile-info {
     flex-grow: 1;
 }
 

@@ -35,10 +35,8 @@ class ProfileController extends Controller
 
     public function profileData()
     {
-        $data = [];
-        $data = $this->userService->getUserData($_SESSION['user_id']);
+        return $this->userService->getUserData($_SESSION['user_id']);
         
-        return $data;
     }
 
     public function search()
