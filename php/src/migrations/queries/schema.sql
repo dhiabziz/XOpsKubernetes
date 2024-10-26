@@ -1,7 +1,7 @@
 CREATE TABLE user (
     user_id INT(11) AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(255) NOT NULL UNIQUE,
-    password VARCHAR(30) NOT NULL,
+    password TEXT NOT NULL,
     role ENUM('jobseeker', 'company') NOT NULL DEFAULT 'jobseeker',
     nama VARCHAR(50) NOT NULL
 );

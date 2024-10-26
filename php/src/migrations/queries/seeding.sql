@@ -1,16 +1,15 @@
-/* ntar password HARUS dienkripsi */
 INSERT INTO user (email, password, role, nama)
 VALUES
-    ('alice@example.com', 'password1', 'jobseeker', 'Alice Johnson'),
-    ('bob@example.com', 'password2', 'jobseeker', 'Bob Smith'),
-    ('charlie@example.com', 'password3', 'jobseeker', 'Charlie Brown'),
-    ('dave@example.com', 'password4', 'jobseeker', 'Dave White'),
-    ('emma@company.com', 'password5', 'company', 'Emma Corp'),
-    ('frank@company.com', 'password6', 'company', 'Frank Enterprises'),
-    ('grace@company.com', 'password7', 'company', 'Grace Tech'),
-    ('harry@company.com', 'password8', 'company', 'Harry Solutions'),
-    ('irene@example.com', 'password9', 'jobseeker', 'Irene Taylor'),
-    ('jack@example.com', 'password10', 'jobseeker', 'Jack Daniels');
+    ('alice@example.com', '$2y$10$OUWhP4tE1QKk36hWzE8idOnvs9liIyh1sH/K2fpi2ocsWX8ye33e2', 'jobseeker', 'Alice Johnson'),
+    ('bob@example.com', '$2y$10$3WOE8bDMQ2HFlP46lpi1veCRMLmQ/leX3IgxiPLf5wq67qjtlPLJC', 'jobseeker', 'Bob Smith'),
+    ('charlie@example.com', '$2y$10$M45FMfYtAmFZNZD.XT3jOeZiUFHf3FUFhGEqdZqHwNoAo7OQk8jtK', 'jobseeker', 'Charlie Brown'),
+    ('dave@example.com', '$2y$10$9pcws8b8QBhZhlx8rbTcCeb.rxw8Aq6vv62Ql6tTAJ47nY/TfDphy', 'jobseeker', 'Dave White'),
+    ('emma@company.com', '$2y$10$XIt8rccLsGxE17r2hL0SPePFSsxfi21dE9LP43mQjA1pZs2MsZoqO', 'company', 'Emma Corp'),
+    ('frank@company.com', '$2y$10$gWGvQNoVkZTQw8WbXi47Feh7IFRpqtOqrFVMh7G6Lkv.EdfJXZJAi', 'company', 'Frank Enterprises'),
+    ('grace@company.com', '$2y$10$3iAxTPe6zFQ1GqyvxA4cLO4.efcX3jk6UunIZkqgdTaN6XOwc8Axm', 'company', 'Grace Tech'),
+    ('harry@company.com', '$2y$10$l/eh78.TQNENVnhjxttMkO..QrDBnZgmXzto/IvP2zManeoCY1JQa', 'company', 'Harry Solutions'),
+    ('irene@example.com', '$2y$10$cTeuADy7RuLzdnm043jx9OQ7WHdbIxSsWjbsE8qVfylq0LbgE6/0y', 'jobseeker', 'Irene Taylor'),
+    ('jack@example.com', '$2y$10$rDK5JtdY27N9yy7fno5roeqepkdfS5nvm56RDhWTTYJj8g0VjQw0i', 'jobseeker', 'Jack Daniels');
 
 INSERT INTO companydetail (user_id, lokasi, about)
 VALUES

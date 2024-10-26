@@ -187,7 +187,7 @@ DROP TABLE IF EXISTS `user`;
 CREATE TABLE `user` (
   `user_id` int(11) NOT NULL AUTO_INCREMENT,
   `email` varchar(255) NOT NULL,
-  `password` varchar(30) NOT NULL,
+  `password` text NOT NULL,
   `role` enum('jobseeker','company') NOT NULL DEFAULT 'jobseeker',
   `nama` varchar(50) NOT NULL,
   PRIMARY KEY (`user_id`),
@@ -202,16 +202,16 @@ CREATE TABLE `user` (
 LOCK TABLES `user` WRITE;
 /*!40000 ALTER TABLE `user` DISABLE KEYS */;
 INSERT INTO `user` VALUES
-(1,'alice@example.com','password1','jobseeker','Alice Johnson'),
-(2,'bob@example.com','password2','jobseeker','Bob Smith'),
-(3,'charlie@example.com','password3','jobseeker','Charlie Brown'),
-(4,'dave@example.com','password4','jobseeker','Dave White'),
-(5,'emma@company.com','password5','company','Emma Corp'),
-(6,'frank@company.com','password6','company','Frank Enterprises'),
-(7,'grace@company.com','password7','company','Grace Tech'),
-(8,'harry@company.com','password8','company','Harry Solutions'),
-(9,'irene@example.com','password9','jobseeker','Irene Taylor'),
-(10,'jack@example.com','password10','jobseeker','Jack Daniels');
+(1,'alice@example.com','$2y$10$OUWhP4tE1QKk36hWzE8idOnvs9liIyh1sH/K2fpi2ocsWX8ye33e2','jobseeker','Alice Johnson'),
+(2,'bob@example.com','$2y$10$3WOE8bDMQ2HFlP46lpi1veCRMLmQ/leX3IgxiPLf5wq67qjtlPLJC','jobseeker','Bob Smith'),
+(3,'charlie@example.com','$2y$10$M45FMfYtAmFZNZD.XT3jOeZiUFHf3FUFhGEqdZqHwNoAo7OQk8jtK','jobseeker','Charlie Brown'),
+(4,'dave@example.com','$2y$10$9pcws8b8QBhZhlx8rbTcCeb.rxw8Aq6vv62Ql6tTAJ47nY/TfDphy','jobseeker','Dave White'),
+(5,'emma@company.com','$2y$10$XIt8rccLsGxE17r2hL0SPePFSsxfi21dE9LP43mQjA1pZs2MsZoqO','company','Emma Corp'),
+(6,'frank@company.com','$2y$10$gWGvQNoVkZTQw8WbXi47Feh7IFRpqtOqrFVMh7G6Lkv.EdfJXZJAi','company','Frank Enterprises'),
+(7,'grace@company.com','$2y$10$3iAxTPe6zFQ1GqyvxA4cLO4.efcX3jk6UunIZkqgdTaN6XOwc8Axm','company','Grace Tech'),
+(8,'harry@company.com','$2y$10$l/eh78.TQNENVnhjxttMkO..QrDBnZgmXzto/IvP2zManeoCY1JQa','company','Harry Solutions'),
+(9,'irene@example.com','$2y$10$cTeuADy7RuLzdnm043jx9OQ7WHdbIxSsWjbsE8qVfylq0LbgE6/0y','jobseeker','Irene Taylor'),
+(10,'jack@example.com','$2y$10$rDK5JtdY27N9yy7fno5roeqepkdfS5nvm56RDhWTTYJj8g0VjQw0i','jobseeker','Jack Daniels');
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -224,4 +224,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2024-10-25 20:36:03
+-- Dump completed on 2024-10-27  5:05:42

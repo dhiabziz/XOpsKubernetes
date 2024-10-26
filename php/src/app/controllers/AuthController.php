@@ -4,6 +4,7 @@ namespace app\controllers;
 
 use app\core\Application;
 use app\core\Controller;
+use app\exceptions\BaseException;
 use app\services\UserService;
 
 class AuthController extends Controller
@@ -35,17 +36,9 @@ class AuthController extends Controller
 
     public function register()
     {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $user_id = uniqid();
-            $email = $_POST['email'];
-            $phonenumber = $_POST['phonenumber'];
-            $password = $_POST['password'];
-
-            $this->userService->createUser($user_id, $email, $phonenumber, $password);
-            header('Location: /login');
-        }
-
-        $this->render('register');
+        $data = Application::$app->request->getBody();
+        $this->userService->register($data);
+        echo Application::$app->response->jsonEncode(200, []);
     }
 
     public function logout() {

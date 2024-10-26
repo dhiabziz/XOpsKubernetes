@@ -1,8 +1,11 @@
 <?php
 
 namespace app\services;
+
+use app\core\Application;
 use app\core\Service;
 use app\repositories\UserRepository;
+use app\exceptions\BaseException;
 use PDOStatement;
 
 class UserService extends Service
@@ -19,10 +22,22 @@ class UserService extends Service
         return $this->userRepository->findUserById($user_id);
     }
 
-    public function createUser(int $user_id, string $email, string $phonenumber, string $password)
+    public function createUser()
     {
-        $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-        return $this->userRepository->createUser($user_id, $email, $phonenumber, $hashed_password);
+        $data = [
+            'nama' => $_SESSION['nama'],
+            'email' => $_SESSION['email'],
+            'password' => $_SESSION['password'],
+            'role' => $_SESSION['role']
+        ];
+
+        if ($_SESSION['role'] === 'company')
+        {
+            $data['lokasi'] = $_SESSION['lokasi'];
+            $data['about'] = $_SESSION['about'];
+        }
+
+        return $this->userRepository->createUser($data);        
     }
 
     public function getUserByEmail(string $email)
@@ -52,6 +67,99 @@ class UserService extends Service
         $this->handleInputErrors($errors);
     }
 
+    public function register(array $data)
+    {
+        $errors = [];
+        $isDataComplete = false;
+        
+        switch ($data['step']) {        
+            case 0:
+                $_SESSION['role'] = $data['role'];
+                
+                if ($data['role'] === 'jobseeker') {
+                    unset($_SESSION['lokasi']);
+                    unset($_SESSION['about']);
+                }
+
+                break;
+                
+            case 1:
+                if (empty($data['username'])) {
+                    $errors['username'] = 'Nama tidak boleh kosong';
+                }
+                if (empty($data['email'])) {
+                    $errors['email'] = 'Email tidak boleh kosong';
+                }
+                else if (!$this->isValidEmail($data['email'])) {
+                    $errors['email'] = 'Format email tidak valid';
+                }
+                else if (!$this->isEmailAvailable($data['email'])) {
+                    $errors['email'] = 'Email tersebut telah dipakai oleh akun lain';
+                }
+                
+                $this->handleInputErrors($errors);
+                
+                $_SESSION['nama'] = $data['username'];
+                $_SESSION['email'] = $data['email'];
+                
+                break;
+                
+            case 2:
+                if (empty($data['password'])) {
+                    $errors['password'] = 'Kata sandi tidak boleh kosong';
+                }
+                else if (strlen($data['password']) < 6) {
+                    $errors['password'] = 'Kata sandi harus memiliki setidaknya 6 karakter';
+                }
+                if ($data['password'] !== $data['confirm-password']) {
+                    $errors['confirm-password'] = 'Kata sandi tidak cocok';
+                }
+                
+                $this->handleInputErrors($errors);
+                
+                $_SESSION['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+                if ($_SESSION['role'] === 'jobseeker') {
+                    $isDataComplete = true;
+                }
+
+                break;
+            
+            case 3:
+                if (empty($data['location'])) {
+                    $errors['password'] = 'Lokasi tidak boleh kosong';
+                }
+
+                $this->handleInputErrors($errors);
+
+                $_SESSION['lokasi'] = $data['location'];
+                $_SESSION['about'] = $data['about'];
+                $isDataComplete = true;
+
+                break;
+        }
+        
+        if (!$isDataComplete) {
+            return;
+        }
+
+        $newUser = $this->createUser();
+        
+        unset($_SESSION['nama']);
+        unset($_SESSION['email']);
+        unset($_SESSION['password']);
+        unset($_SESSION['role']);
+        unset($_SESSION['lokasi']);
+        unset($_SESSION['about']);
+        
+        $this->setUserSession($newUser);
+    }
+
+    public function isEmailAvailable(string $email)
+    {
+        $result = $this->userRepository->findUserByEmail($email);
+        return empty($result);
+    }
+
     public function isValidEmail(string $email)
     {
         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -63,8 +171,7 @@ class UserService extends Service
 
     public function verifyPassword(string $inputPassword, string $userPassword)
     {
-        // SEMENTARA, NANTI HARUS DIGANTI HASH
-        return $inputPassword === $userPassword;
+        return password_verify($inputPassword, $userPassword);
     }
 
     public function setUserSession($user)

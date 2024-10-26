@@ -3,7 +3,7 @@
         <h2 class="auth-title">Masuk</h2>
         <p class="auth-description">Jelajahi dunia kerja di LinkinPurry.</p>
     </div>
-    <form id="login-form" action="/login" method="POST">
+    <form class="auth-form" id="login-form" action="/login" method="POST">
         <div class="auth-input">
             <div class="input-group">
                 <label for="email">Email</label>

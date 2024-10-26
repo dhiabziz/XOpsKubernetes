@@ -83,6 +83,14 @@ body {
     padding-bottom: 1rem;
 }
 
-#login-form {
+.auth-form {
     margin-top: 0.5rem;
+}
+
+.register-role-prompt {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    color:#555;
 }
