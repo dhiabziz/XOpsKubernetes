@@ -140,3 +140,30 @@ function updateAutoScrollText() {
         loadingText.innerText = 'Tidak ada lagi lowongan yang tersedia';
     }
 }
+
+const dialog = document.querySelector("dialog");
+const deleteBtn = document.querySelectorAll('.delete');
+let deleteId = null;
+
+if (dialog && deleteBtn) {
+    deleteBtn.forEach(button => {
+        button.addEventListener('click', function (e) {
+            deleteId = button.id;
+            dialog.showModal();
+    })});
+
+    const closeBtn = document.querySelector("#close-btn");
+    closeBtn.addEventListener("click", function() {
+        dialog.close();
+    });
+
+    const confirmBtn = document.querySelector("#confirm-btn");
+    confirmBtn.addEventListener("click", function() {
+        deleteUrl = window.location.href + 'lowongan/' + deleteId +  '/delete';
+        console.log(deleteUrl);
+        sendGetRequest(deleteUrl, function(){
+            window.location.href = '/';
+            dialog.close();
+        });
+    });
+}

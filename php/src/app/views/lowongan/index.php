@@ -6,7 +6,7 @@ include_once Application::$BASE_PATH . '/../app/views/components/navbar.php';
 
 $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';
 
-extract($data)
+extract($data);
 
 ?>
 <div class="card">
@@ -56,15 +56,19 @@ extract($data)
         <h3>Lampiran</h3>
     </div>
     <div class="job-activity attachment-container">
-        <div class="attachment">
-            <img class="attachment-icon" src="/assets/icons/pdf-icon.png" alt="">
-            <a class="attachment-file" href=""><?= basename($lamaran['cv_path']) ?></a>
-        </div>
+        <a class="attachment-file" href="/<?= $lamaran['cv_path'] ?>">
+            <div class="attachment">
+                <img class="attachment-icon" src="/assets/icons/pdf-icon.png" alt="">
+                <?= basename($lamaran['cv_path']) ?>
+            </div>
+        </a>
         <?php if (isset($lamaran['video_path'])) {?>
-        <div class="attachment">
-            <img class="attachment-icon" src="/assets/icons/mp4-icon.png" alt="">
-            <a class="attachment-file" href=""><?= basename($lamaran['video_path']) ?></a>
-        </div>
+        <a class="attachment-file" href="/<?= $lamaran['video_path'] ?>">
+            <div class="attachment">
+                <img class="attachment-icon" src="/assets/icons/mp4-icon.png" alt="">
+                <?= basename($lamaran['video_path']) ?>
+            </div>
+        </a>
         <?php } ?>
     </div>
 </div>
@@ -92,6 +96,10 @@ extract($data)
                 </div>
                 </a>
             <?php } ?>
+        <?php } else {?>
+            <div class="job-description">
+                (empty)
+            </div>
         <?php } ?>
     </div>
 </div>
@@ -121,5 +129,6 @@ extract($data)
     </div>
 </dialog>
 
+<script defer src="/js/util.js"></script>
 <script defer src="/js/update.js"></script>
 <script defer src="/js/form-handler.js"></script>

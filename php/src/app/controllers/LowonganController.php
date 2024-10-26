@@ -70,7 +70,7 @@ class LowonganController extends Controller
         $params = Application::$app->request->getPathParams();
         $lowonganId = $params[0];
         if(!is_numeric($lowonganId) || !preg_match('/^[0-9]+$/', $lowonganId)){
-            throw new NotFoundException("Tidak ditemukan lowongan dengan ID tersebut!");
+            throw new NotFoundException("Format ID salah!");
         }
 
         return $lowonganId;
@@ -87,10 +87,18 @@ class LowonganController extends Controller
         $this->render('edit', $data);
     }
 
+    public function createPage()
+    {
+        $this->render('edit');
+    }
+
     public function edit(Request $request)
     {
         $data = $request->getBody();
-        $lowongan = $data['lowongan'];
+        if (!isset($data['posisi']) || $data['posisi'] === '') {
+            $errors['posisi'] = "Nama pekerjaan tidak boleh kosong";
+            $this->lowonganService->handleInputErrors($errors);
+        }
 
         $data['lowongan_id'] = $this->getLowonganIdFromRequest();
 
@@ -100,6 +108,19 @@ class LowonganController extends Controller
     public function delete()
     {
         $lowonganId = $this->getLowonganIdFromRequest();
+        
         $this->lowonganService->deleteLowongan($lowonganId);
+    }
+
+    public function create(Request $request)
+    {
+        $data = $request->getBody();
+        if (!isset($data['posisi']) || $data['posisi'] === '') {
+            $errors['posisi'] = "Nama pekerjaan tidak boleh kosong";
+            $this->lowonganService->handleInputErrors($errors);
+        }
+        
+        $data['company_id'] = $_SESSION['user_id'];
+        $this->lowonganService->createLowongan($data);
     }
 }

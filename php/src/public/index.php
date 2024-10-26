@@ -33,5 +33,7 @@ $app->router->get('/lowongan/:id', LowonganController::class, 'index');
 $app->router->get('/lowongan/:id/edit', LowonganController::class, 'editPage');
 $app->router->post('/lowongan/:id/edit', LowonganController::class, 'edit');
 $app->router->get('/lowongan/:id/delete', LowonganController::class, 'delete');
+$app->router->get('/lowongan/create', LowonganController::class, 'createPage');
+$app->router->post('/lowongan/create', LowonganController::class, 'create');
 
 $app->run();

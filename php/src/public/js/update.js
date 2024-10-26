@@ -28,27 +28,25 @@ document.addEventListener("DOMContentLoaded", function() {
     closeBtn.addEventListener("click", function() {
         dialog.close();
     });
-    console.log("lskdjflskjdf");
     
     const confirmBtn = document.querySelector("#confirm-btn");
-    console.log(confirmBtn);
     confirmBtn.addEventListener("click", function() {
         switch(updateContext()){
             case CTX_CREATE:
-                sendFormSubmit(form, window.location.href, function(responseText){
-                    const jsonResponse = JSON.parse(responseText);
-                    window.location.href = '/lowongan/' + jsonResponse['id'];
+                sendFormSubmit(form, window.location.href, function(){
+                    window.location.href = '/';
                 });
                 break;
             case CTX_UPDATE:
-                sendFormSubmit(form, window.location.href, function(responseText){
+                sendFormSubmit(form, window.location.href, function(){
                     window.location.href = window.location.href.replace('/edit', '');
                 });
                 break;
             case CTX_DELETE:
-                sendGetRequest(form, window.location.href + '/delete', function(responseText){
+                sendGetRequest(window.location.href + '/delete', function(){
                     window.location.href = '/';
                 });
+                window.location.href = '/';
                 break;
             default:
                 window.location.href = '/';
@@ -67,21 +65,4 @@ function updateContext() {
     else {
         return CTX_DELETE;
     }
-}
-
-function sendGetRequest(url, onSuccess) {
-    fetch(url, {
-        method: 'GET',
-    })
-    .then(response => response.text())
-    .then(data => {
-        if (data.includes('error')) {
-            alert('An error occurred: ' + data);
-        } else {
-            onSuccess(data);
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-    });
 }

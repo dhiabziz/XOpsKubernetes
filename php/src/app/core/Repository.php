@@ -33,14 +33,6 @@ class Repository
 
         $errorInfo = $statement->errorInfo();
 
-        // throw new BaseException(500, $sqlQuery . '\n' . $tes, false, []);
-
-        // if ($errorInfo[0] !== '00000') {  // '00000' means success in SQLSTATE
-        //     throw new BaseException(500, $errorInfo[2], false, []);   // Display the specific error message
-        // } else {
-        //     throw new BaseException(500, 'haha', false, []);
-        // }
-
         return $statement;
     }
 

@@ -85,6 +85,7 @@ class Router
             $middleware->execute();
         }
 
+        $param = $request->getPathParams();
         return call_user_func([$controller, $method], $request);
     }
 }

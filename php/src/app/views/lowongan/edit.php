@@ -4,23 +4,24 @@ use app\core\Application;
 
 include_once Application::$BASE_PATH . '/../app/views/components/navbar.php';
 
-extract($data)
+extract($data);
 
 ?>
 
 <div class="card">
     <div class="job-card-header">  
-        <h3>Edit Lowongan</h3>
+        <h3><?= isset($lowongan) ? 'Edit Lowongan' : 'Tambah Lowongan' ?></h3>
     </div>
     <form id="form-update" class="form" action="/submit" method="POST">
         <div class="form-group">
             <label class="form-label" for="posisi">Nama Pekerjaan</label>
-            <input type="text" id="posisi" name="posisi" value="<?= $lowongan['posisi'] ?>">
+            <input type="text" id="posisi" name="posisi" value="<?= isset($lowongan) ? $lowongan['posisi'] : '' ?>" required>
+            <label class="form-error" id="form-error-posisi"></label>
         </div>
 
         <div class="form-group">
             <label class="form-label" for="is_open">Status Lowongan</label>
-            <select id="is_open" name="is_open" default="<?= $lowongan['is_open'] ?>">
+            <select id="is_open" name="is_open" default="<?= isset($lowongan) ? $lowongan['is_open'] : ''?>">
                 <option value="1">Dibuka</option>
                 <option value="0">Ditutup</option>
             </select>
@@ -29,7 +30,7 @@ extract($data)
         <div class="form-group-column">
             <div class="form-group">
                 <label class="form-label" for="jenis_pekerjaan">Jenis Pekerjaan</label>
-                <select id="jenis_pekerjaan" name="jenis_pekerjaan" default="<?= $lowongan['jenis_pekerjaan'] ?>">
+                <select id="jenis_pekerjaan" name="jenis_pekerjaan" default="<?= isset($lowongan) ? $lowongan['jenis_pekerjaan'] : ''?>">
                     <option value="full-time">Full-time</option>
                     <option value="part-time">Part-time</option>
                     <option value="internship">Internship</option>
@@ -38,7 +39,7 @@ extract($data)
 
             <div class="form-group">
                 <label class="form-label" for="locationType">Jenis Lokasi</label>
-                <select id="jenis_lokasi" name="jenis_lokasi" default="<?= $lowongan['jenis_lokasi'] ?>">
+                <select id="jenis_lokasi" name="jenis_lokasi" default="<?= isset($lowongan) ? $lowongan['jenis_lokasi'] : ''?>">
                     <option value="on-site">On-site</option>
                     <option value="hybrid">Hybrid</option>
                     <option value="remote">Remote</option>
@@ -76,5 +77,6 @@ extract($data)
 
 <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+<script src="/js/quill.js"></script>
 <script defer src="/js/update.js"></script>
 <script defer src="/js/form-handler.js"></script>

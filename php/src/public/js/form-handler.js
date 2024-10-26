@@ -20,7 +20,7 @@ function sendFormSubmit(form, url, onSuccess) {
     .then(response => response.text())
     .then(data => {
         if (data.includes('error')) {
-            alert('An error occurred: ' + data);
+            updateErrorFields(JSON.parse(data));
         } else {
             onSuccess(data);
         }
@@ -41,27 +41,9 @@ function updateErrorFields(response) {
         errorElement = document.querySelector(idName);
 
         if (errorElement) {
-            console.log(errorElement);
             errorElement.style.display = 'block';
             errorElement.style.color = '#c13131';
             errorElement.textContent = response.error[key];
         }
     }
 }
-
-
-// const options = {
-//     placeholder: 'Waiting for your precious content',
-//     theme: 'snow'
-//   };
-  
-// const quill = new Quill('#quillEditor', options);
-// const textarea = document.querySelector('#hiddenArea');
-// const submitBtn = document.querySelector("#confirm-btn");
-
-// if (textarea && submitBtn) {
-//     document.querySelector('#hiddenArea');
-//     submitBtn.addEventListener("click", (e) => {
-//         textarea.value = quill.root.innerHTML;
-//     });
-// }

@@ -78,13 +78,11 @@ body {
     background-color: #0073b1;
 }
 
-.form-error {
-    color: #c13131;
-    display: none;
-    padding-top: 0.3rem;
-}
-
 .form-error-auth {
     margin: none;
     padding-bottom: 1rem;
+}
+
+#login-form {
+    margin-top: 0.5rem;
 }

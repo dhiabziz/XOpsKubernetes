@@ -4,6 +4,7 @@ namespace app\controllers;
 
 use app\core\Application;
 use app\core\Controller;
+use app\exceptions\BaseException;
 use app\services\LowonganService;
 use app\services\UserService;
 
@@ -63,6 +64,10 @@ class HomeController extends Controller
     public function search()
     {
         $options = Application::$app->request->getQueryParams();
+        if ($_SESSION['role'] === 'company') {
+            $options['companyId'] = $_SESSION['user_id'];
+        }
+
         $result = $this->lowonganService->getLowongan($options);
         $data = $this->lowonganData($result);
         return $this->renderComponent('home/lowongan-card', $data);

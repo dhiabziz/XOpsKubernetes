@@ -4,8 +4,7 @@ $result = '';
 $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';     
 
 if (empty($data)) {
-    $result = $result . "<div class='job__empty'>Tidak ada lowongan yang tersedia!</div></div>";
-    return $result;
+    return;
 }
 
 foreach ($data as $lowongan)
@@ -18,30 +17,34 @@ foreach ($data as $lowongan)
     $jobType = ucfirst($lowongan['jobType']);
 
     $html = <<<"EOT"
-    <a href="lowongan/$lowonganId">
+    
         <div class="job-card">
+            <a class="lowongan-link" href="lowongan/$lowonganId">
             <img class="company-logo" src="assets/icons/user.png">
-            <div class="job-info">
-                <h3 class="job-title">$jobTitle</h3>
-                <p class="job-company">$company</p>
-                <div class="tags home-job-tags">
-                    <span class="tag">$jobType</span>
-                    <span class="tag">$locationType</span>
+                <div class="job-info">
+                    <h3 class="job-title">$jobTitle</h3>
+                    <p class="job-company">$company</p>
+                    <div class="tags home-job-tags">
+                        <span class="tag">$jobType</span>
+                        <span class="tag">$locationType</span>
+                    </div>
+                    <p class="created-at">Diposting pada $createdAt</p>
                 </div>
-                <p class="created-at">Diposting pada $createdAt</p>
-            </div>'
+            </a>
 EOT;
 
     if ($role === 'company') {
         $html .= <<<"EOT"
             <div class="edit-lowongan-container">
-                <button class="btn">✎ Edit</button>
-                <button class="btn delete">🗑 Hapus</button>
+                <a class="lowongan-link" href="lowongan/$lowonganId/edit">
+                    <button class="btn">✎ Edit</button>
+                </a>
+                <button class="btn delete" id="$lowonganId">🗑 Hapus</button>
             </div>
 EOT;
     }
 
-    $html .= "</div></a>";
+    $html .= "</div>";
     $result = $result . $html;
 }
 

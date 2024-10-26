@@ -3,6 +3,7 @@
 namespace app\repositories;
 use app\core\Repository;
 use app\exceptions\BaseException;
+use Exception;
 
 class LowonganRepository extends Repository
 {
@@ -51,22 +52,24 @@ class LowonganRepository extends Repository
     public function getLowongan(array $options)
     {
         $sqlQuery = "SELECT * FROM lowongan";
+
         
         $searchCond = "";
-
+        
         $setSearchWord = (isset($options['search']) && $options['search'] !== '');
         $setLocationType = (isset($options['locationType']) && $options['locationType'] !== '');
         $setJobType = (isset($options['jobType']) && $options['jobType'] !== '');
+        $setCompanyId = (isset($options['companyId']) && $options['companyId'] !== '');
 
-        if ($setSearchWord || $setLocationType || $setJobType) {
+        if ($setSearchWord || $setLocationType || $setJobType || $setCompanyId) {
             $searchCond = " WHERE ";
-
+            
             $firstCond = true;
             if ($setLocationType) {
                 $locationTypes = explode(',', $options['locationType']);
                 $searchCond .= "(jenis_lokasi = '" . $locationTypes[0] . "'";
                 array_shift($locationTypes);
-
+                
                 foreach ($locationTypes as $locationType) {
                     $searchCond .= " OR jenis_lokasi = '" . $locationType . "'";
                 }
@@ -101,6 +104,17 @@ class LowonganRepository extends Repository
                 $searchCond .= "(posisi LIKE '%" . $searchWord . "%'";
                 
                 $searchCond .= ") ";
+                $firstCond = false;
+            }
+
+            if ($setCompanyId) {
+                if (!$firstCond) {
+                    $searchCond .= "AND ";
+                }
+
+                $searchWord = $options['companyId'];
+
+                $searchCond .= "(company_id = " . $searchWord . ")";
                 $firstCond = false;
             }
         }
@@ -150,6 +164,7 @@ class LowonganRepository extends Repository
 
     public function deleteLowonganById(int $lowonganId)
     {
+        
         $sqlQuery = "DELETE FROM lowongan";
         $deleteCond = " WHERE lowongan_id = :lowongan_id";
 
@@ -158,6 +173,24 @@ class LowonganRepository extends Repository
         ];
 
         $sqlQuery = $sqlQuery . $deleteCond . ';';
+        $this->save($sqlQuery, $params);
+    }
+
+    public function createLowongan(array $data)
+    {
+        $sqlQuery = "INSERT INTO lowongan (company_id, posisi, deskripsi, jenis_pekerjaan, jenis_lokasi, is_open, created_at, updated_at)";
+        $createCond = " VALUES (:company_id, :posisi, :deskripsi, :jenis_pekerjaan, :jenis_lokasi, :is_open, NOW(), NOW())";
+
+        $params = [
+            'company_id' => $data['company_id'],
+            'posisi' => $data['posisi'],
+            'is_open' => $data['is_open'],
+            'jenis_pekerjaan' => $data['jenis_pekerjaan'],
+            'jenis_lokasi' => $data['jenis_lokasi'],
+            'deskripsi' => $data['deskripsi'],
+        ];
+
+        $sqlQuery = $sqlQuery . $createCond . ';';
         $this->save($sqlQuery, $params);
     }
 }

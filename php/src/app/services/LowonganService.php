@@ -4,6 +4,7 @@ namespace app\services;
 use app\core\Service;
 use app\exceptions\BadRequestException;
 use app\exceptions\NotFoundException;
+use app\exceptions\BaseException;
 use app\repositories\LowonganRepository;
 
 class LowonganService extends Service
@@ -47,10 +48,15 @@ class LowonganService extends Service
         }
         
         $lowongan = $this->getLowonganByLowonganId($lowonganId);
-        if(!$lowongan){
+        if(empty($lowongan)){
             throw new NotFoundException("Tidak ditemukan lowongan dengan ID tersebut");
         }
 
         $this->lowonganRepository->deleteLowonganById($lowonganId);
+    }
+
+    public function createLowongan(array $data)
+    {
+        $this->lowonganRepository->createLowongan($data);
     }
 }

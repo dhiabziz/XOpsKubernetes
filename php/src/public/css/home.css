@@ -8,18 +8,21 @@
 
 .job-card {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: space-between;
     padding: 1rem;
     border-bottom: 1px solid #e0e0e0;
     position: relative;
-    justify-content: center;
-    align-items: center;
     transition: all 0.3s ease;
 }
 
 .job-card:hover {
     background-color: #eaf4fa;
     cursor: pointer;
+}
+
+.edit-lowongan-link {
+    display: flex;
 }
 
 
@@ -53,6 +56,9 @@
 .joblist-header {
     padding-bottom: 1rem;
     border-bottom: 1px solid #aeb8d6;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
 }
 
 .joblist-header h2 {
@@ -126,4 +132,32 @@
     padding: 0.2rem 0.5rem;
     margin-bottom: 0.4rem;
     font-size: 0.8rem;
+  }
+
+  .add-job {
+    display: flex;
+    justify-content: center;
+  }
+
+  .create-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+
+  .add-job:hover, .add-job:hover * {
+    color: white;
+  }
+
+  .job-empty {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    height: 2.5rem;
+    color:#787676;
+  }
+
+  .lowongan-link {
+    display: flex;
   }
