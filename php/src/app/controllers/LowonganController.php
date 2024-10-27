@@ -40,9 +40,6 @@ class LowonganController extends Controller
         if (empty($lowongan)) {
             throw new NotFoundException("Tidak ada lowongan dengan ID tersebut!");
         }
-        else if (!isset($_SESSION['user_id']) || $lowongan['company_id'] !== $_SESSION['user_id']) {
-            throw new ForbiddenException("Anda tidak boleh mengakses lowongan milik perusahaan lain!");
-        }
 
         $company = $this->userService->getUserById($lowongan['company_id']);
         $companyDetails = $this->userService->getCompanyDetailByUserId($lowongan['company_id']);
