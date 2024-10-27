@@ -39,18 +39,18 @@ Catatan: Jika terdapat error pada awal menjalankan server, coba konfigurasi file
 
 ## Screenshots
 
-![Home Jobseeker](documentations/home-jobseeker.jpg)
-![Home Company](documentations/home-company.jpg)
-![Detail Lowongan Jobseeker](documentations/detail-lowongan-jobseeker.jpg)
-![Detail Lowongan Company](documentations/detail-lowongan-company.jpg)
-![Detail Lamaran](documentations/detail-lamaran.jpg)
-![Edit Lowongan](documentations/edit-lowongan.jpg)
-![Tambah Lowongan](documentations/tambah-lowongan.jpg)
-![Lamaran](documentations/lamaran.jpg)
-![Login](documentations/login.jpg)
-![Register](documentations/register.jpg)
-![Riwayat](documentations/riwayat.jpg)
-![Profil](documentations/profil.jpg)
+![Home Jobseeker](documentations/home-jobseeker.png)
+![Home Company](documentations/home-company.png)
+![Detail Lowongan Jobseeker](documentations/detail-lowongan-jobseeker.png)
+![Detail Lowongan Company](documentations/detail-lowongan-company.png)
+![Detail Lamaran](documentations/detail-lamaran.png)
+![Edit Lowongan](documentations/edit-lowongan.png)
+![Tambah Lowongan](documentations/tambah-lowongan.png)
+![Lamaran](documentations/lamaran.png)
+![Login](documentations/login.png)
+![Register](documentations/register.png)
+![Riwayat](documentations/riwayat.png)
+![Profil](documentations/profil.png)
 
 ## Pembagian Tugas
 
