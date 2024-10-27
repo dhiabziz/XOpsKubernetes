@@ -12,16 +12,16 @@ extract($data);
     <div class="job-card-header">
         <h3>Lamar Pekerjaan</h3>
     </div>
-    <form id="form-update" class="form" action="/submit" method="POST">
+    <form id="form-update" class="form" action="/submit" method="POST" enctype="multipart/form-data">
         <div class="form-group">
             <label class="form-label" for="cv">File CV (dalam bentuk PDF)</label>
-            <input type="file" id="cv" accept=".pdf" required>
+            <input type="file" id="cv" name="file[]" accept=".pdf" required>
             <label class="form-error" id="form-error-cv"></label>
         </div>
 
         <div class="form-group">
             <label class="form-label" for="video">File video perkenalan (opsional, dalam bentuk MP4)</label>
-            <input type="file" id="video" accept=".mp4" required>
+            <input type="file" id="video" name="file[]" accept=".mp4" required>
             <label class="form-error" id="form-error-video"></label>
         </div>
 

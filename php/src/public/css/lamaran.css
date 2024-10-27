@@ -1,0 +1,194 @@
+body {
+    margin-top: 6rem;
+    margin-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    padding-left: 20rem;
+    padding-right: 20rem;
+}
+  
+  .job-card-header {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 0.7rem;
+  }
+  
+  .company-logo img {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    margin-right: 16px;
+  }
+  
+  .job-details {
+    flex: 1;
+  }
+  
+  .job-details h2 {
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  
+  .company-name {
+    color: #555;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  
+  .job-meta {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .tags {
+    display: flex;
+    gap: 0.8rem;
+  }
+  
+  .tag {
+    background-color: #f0f0f0;
+    color: #787676;
+    padding: 0.4rem 0.7rem;
+    border-radius: 2px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: inline-block;
+    margin-top: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .tag:hover {
+    background-color: #e0e0e0;
+  }  
+  
+  .action-buttons {
+    margin-left: auto;
+    align-self: flex-start;
+  }
+  
+  .close-btn {
+    background-color: transparent;
+    border: none;
+    font-size: 24px;
+    color: #888;
+    cursor: pointer;
+  }
+  
+  .close-btn:hover {
+    color: #444;
+  }
+  
+  .job-activity {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    color: #777;
+  }
+  
+  .job-activity span {
+    font-size: 14px;
+  }
+  
+  .job-activity .job-date {
+    color: #888;
+  }
+
+  .apply-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #fff;
+  }
+
+  .apply-icon {
+    width: 1.5rem;
+  }
+
+  .apply-icon:hover, .apply-icon:hover * {
+    stroke: #fff;
+  }
+
+  .action-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .action-container span {
+    color: #888;
+    font-size: 1rem;
+  }
+
+  .job-card-header h3 {
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .company-name span {
+    font-weight: 300;
+    color: #888;
+  }
+
+  .apply-status {
+    margin-left: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 8px;
+    background-color: #0077b7;
+    color: #fff;
+  }
+
+  .attachment-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1.7rem;
+  }
+
+  .attachment {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 2px solid #0077b7;
+    padding: 1rem;
+  }
+
+  .attachment:hover, .attachment:hover * {
+    background-color: #0077b7;
+    color: #fff;
+  }
+
+  .attachment-icon {
+    width: 3rem;
+  }
+
+  .attachment-file {
+    font-size: 1.1rem;
+  }
+
+  .lowongan-date-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+.edit-lowongan-container {
+  display: flex;
+  gap: 1rem;
+}
+
+.delete {
+    border-color: #c83a3a;
+    color: #c83a3a;
+}
+
+.delete:hover {
+    background-color: #c83a3a;
+    color: #fff;
+    transition: all 0.3s ease;
+}

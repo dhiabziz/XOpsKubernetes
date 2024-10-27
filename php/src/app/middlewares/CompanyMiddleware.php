@@ -11,7 +11,7 @@ class CompanyMiddleware extends Middleware
     {
         if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'company')
         {
-            throw new ForbiddenException("Forbidden");
+            throw new ForbiddenException("Forbidden: Anda bukan perusahaan");
         }
     }
 }

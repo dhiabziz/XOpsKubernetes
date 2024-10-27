@@ -66,7 +66,7 @@ class Router
             }
         }
         
-        throw new NotFoundException($request->getPath());
+        throw new NotFoundException($request->getPath() . 'tidak ditemukan');
     }
 
     /**

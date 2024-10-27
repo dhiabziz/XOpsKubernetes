@@ -91,7 +91,7 @@ extract($data);
     <div class="job-activity attachment-container">
         <?php if (isset($lamaran)) { ?>
             <?php foreach ($lamaran as $row) { ?>
-                <a class="attachment-file" href="">
+                <a class="attachment-file" href="<?= $currentUrl . '/lamaran/' . $row['user_id'] ?>">
                 <div class="attachment">
                     <img class="attachment-icon" src="/assets/icons/user.png" alt="">
                     <?= $row['nama'] ?>

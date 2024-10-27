@@ -100,8 +100,8 @@ CREATE TABLE `lamaran` (
   `lamaran_id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL,
   `lowongan_id` int(11) NOT NULL,
-  `cv_path` varchar(50) NOT NULL,
-  `video_path` varchar(50) DEFAULT NULL,
+  `cv_path` varchar(100) NOT NULL,
+  `video_path` varchar(100) DEFAULT NULL,
   `status` enum('accepted','rejected','waiting') NOT NULL DEFAULT 'waiting',
   `status_reason` text DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
@@ -224,4 +224,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2024-10-27  5:05:42
+-- Dump completed on 2024-10-27 12:14:24

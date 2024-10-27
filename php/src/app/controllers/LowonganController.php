@@ -10,6 +10,7 @@ use app\services\LowonganService;
 use app\services\UserService;
 use app\services\LamaranService;
 use app\exceptions\NotFoundException;
+use app\exceptions\ForbiddenException;
 use app\middlewares\CompanyMiddleware;
 
 class LowonganController extends Controller
@@ -25,7 +26,8 @@ class LowonganController extends Controller
         $this->userService = new UserService();
         $this->lamaranService = new LamaranService();
         $this->middlewares = [
-            'editPage' => CompanyMiddleware::class
+            'editPage' => CompanyMiddleware::class,
+            'edit' => CompanyMiddleware::class
         ];
     }
 
@@ -35,6 +37,13 @@ class LowonganController extends Controller
 
         $lowonganId = $this->lowonganService->getLowonganIdFromRequest();
         $lowongan = $this->lowonganService->getLowonganByLowonganId($lowonganId);
+        if (empty($lowongan)) {
+            throw new NotFoundException("Tidak ada lowongan dengan ID tersebut!");
+        }
+        else if (!isset($_SESSION['user_id']) || $lowongan['company_id'] !== $_SESSION['user_id']) {
+            throw new ForbiddenException("Anda tidak boleh mengakses lowongan milik perusahaan lain!");
+        }
+
         $company = $this->userService->getUserById($lowongan['company_id']);
         $companyDetails = $this->userService->getCompanyDetailByUserId($lowongan['company_id']);
 
@@ -72,6 +81,13 @@ class LowonganController extends Controller
         
         $lowonganId = $this->lowonganService->getLowonganIdFromRequest();
         $lowongan = $this->lowonganService->getLowonganByLowonganId($lowonganId);
+        if (empty($lowongan)) {
+            throw new NotFoundException("Tidak ada lowongan dengan ID tersebut!");
+        }
+        else if (!isset($_SESSION['user_id']) || $lowongan['company_id'] !== $_SESSION['user_id']) {
+            throw new ForbiddenException("Anda tidak boleh mengubah lowongan milik perusahaan lain!");
+        }
+
         $data['lowongan'] = $lowongan;
 
         $this->render('edit', $data);
@@ -85,12 +101,22 @@ class LowonganController extends Controller
     public function edit(Request $request)
     {
         $data = $request->getBody();
+        $data['lowongan_id'] = $this->lowonganService->getLowonganIdFromRequest();
+
+        $lowonganId = $this->lowonganService->getLowonganIdFromRequest();
+        $lowongan = $this->lowonganService->getLowonganByLowonganId($lowonganId);
+        if (empty($lowongan)) {
+            throw new NotFoundException("Tidak ada lowongan dengan ID tersebut!");
+        }
+        else if (!isset($_SESSION['user_id']) || $lowongan['company_id'] !== $_SESSION['user_id']) {
+            throw new ForbiddenException("Anda tidak boleh mengakses lowongan milik perusahaan lain!");
+        }
+
         if (!isset($data['posisi']) || $data['posisi'] === '') {
             $errors['posisi'] = "Nama pekerjaan tidak boleh kosong";
             $this->lowonganService->handleInputErrors($errors);
         }
 
-        $data['lowongan_id'] = $this->lowonganService->getLowonganIdFromRequest();
 
         $this->lowonganService->updateLowongan($data);
     }
@@ -98,6 +124,13 @@ class LowonganController extends Controller
     public function delete()
     {
         $lowonganId = $this->lowonganService->getLowonganIdFromRequest();
+        $lowongan = $this->lowonganService->getLowonganByLowonganId($lowonganId);
+        if (empty($lowongan)) {
+            throw new NotFoundException("Tidak ada lowongan dengan ID tersebut!");
+        }
+        else if (!isset($_SESSION['user_id']) || $lowongan['company_id'] !== $_SESSION['user_id']) {
+            throw new ForbiddenException("Anda tidak boleh mengakses lowongan milik perusahaan lain!");
+        }
         
         $this->lowonganService->deleteLowongan($lowonganId);
     }

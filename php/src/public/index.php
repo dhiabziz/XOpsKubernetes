@@ -44,5 +44,8 @@ $app->router->get('/profile', ProfileController::class, 'index');
 $app->router->post('/profile', ProfileController::class, 'edit');
 $app->router->get('/lowongan/:id/apply',  LamaranController::class, 'applyPage');
 $app->router->post('/lowongan/:id/apply',  LamaranController::class, 'apply');
+$app->router->get('/lowongan/:id/lamaran/:lamaranId',  LamaranController::class, 'index');
+$app->router->get('/lowongan/:id/lamaran/:lamaranId/edit',  LamaranController::class, 'editPage');
+$app->router->post('/lowongan/:id/lamaran/:lamaranId/edit',  LamaranController::class, 'edit');
 
 $app->run();

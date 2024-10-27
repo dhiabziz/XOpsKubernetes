@@ -24,7 +24,7 @@ function sendFormSubmit(form, url, onSuccess) {
                 updateErrorFields(JSON.parse(data));
             }
             catch (error) {
-                alert(error);
+                document.body.innerHTML = data;
             }
         } else {
             onSuccess(data);
