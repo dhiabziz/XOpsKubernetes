@@ -193,4 +193,21 @@ class LowonganRepository extends Repository
         $sqlQuery = $sqlQuery . $createCond . ';';
         $this->save($sqlQuery, $params);
     }
+
+    public function getLowonganHistory(int $userId, array $options = [])
+    {
+        $sqlQuery = "
+            SELECT lowongan.*, lamaran.status, lamaran.created_at
+            FROM lamaran
+            JOIN lowongan ON lamaran.lowongan_id = lowongan.lowongan_id 
+            WHERE lamaran.user_id = :user_id
+            ORDER BY lamaran.created_at DESC;
+        ";
+
+        $params = [
+            'user_id' => $userId,
+        ];
+
+        return $this->findAll($sqlQuery, $params);
+    }
 }

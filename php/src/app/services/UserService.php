@@ -196,4 +196,9 @@ class UserService extends Service
         unset($_SESSION['username']);
         unset($_SESSION['role']);
     }
+
+    public function editUser(array $data)
+    {
+        $this->userRepository->updateUser($data);
+    }
 }

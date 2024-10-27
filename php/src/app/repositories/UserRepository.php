@@ -94,4 +94,43 @@ class UserRepository extends Repository
 
         return $this->findOne($sqlQuery, $params);
     }
+
+    public function updateUser(array $data)
+    {
+        $sqlQuery = "UPDATE user";
+        
+        $updateCond = " SET 
+            nama = :nama
+        ";
+
+        $selectCond = " WHERE user_id = :user_id";
+
+        $params = [
+            'nama' => $data['username'],
+            'user_id' => $data['user_id']
+        ];
+
+        $sqlQuery = $sqlQuery . $updateCond . $selectCond . ";";
+
+        $this->save($sqlQuery, $params);
+
+        $sqlQuery = "UPDATE companydetail";
+        
+        $updateCond = " SET 
+            lokasi = :lokasi,
+            about = :about
+        ";
+
+        $selectCond = " WHERE user_id = :user_id";
+
+        $params = [
+            'lokasi' => $data['location'],
+            'about' => $data['about'],
+            'user_id' => $data['user_id']
+        ];
+
+        $sqlQuery = $sqlQuery . $updateCond . $selectCond . ";";
+
+        $this->save($sqlQuery, $params);
+    }
 }

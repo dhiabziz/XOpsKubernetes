@@ -20,7 +20,12 @@ function sendFormSubmit(form, url, onSuccess) {
     .then(response => response.text())
     .then(data => {
         if (data.includes('error')) {
-            updateErrorFields(JSON.parse(data));
+            try {
+                updateErrorFields(JSON.parse(data));
+            }
+            catch (error) {
+                alert(error);
+            }
         } else {
             onSuccess(data);
         }

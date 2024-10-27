@@ -52,8 +52,8 @@ $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';
                 <label class="form-error" id="form-error-location"></label>
             </div>
             <div class="input-group">
-                <label for="password">Tentang Anda</label>
-                <input type="text" id="about" name="about" placeholder="Tentang Anda" required>
+                <label for="password">Tentang Perusahaan</label>
+                <input type="text" id="about" name="about" placeholder="Tentang Perusahaan" required>
                 <label class="form-error" id="form-error-about"></label>
             </div>
             <button type="submit" class="auth-btn prev-btn">Sebelumnya</button>

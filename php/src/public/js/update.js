@@ -39,7 +39,12 @@ document.addEventListener("DOMContentLoaded", function() {
                 break;
             case CTX_UPDATE:
                 sendFormSubmit(form, window.location.href, function(){
-                    window.location.href = window.location.href.replace('/edit', '');
+                    if (window.location.href.endsWith('/edit')) {
+                        window.location.href = window.location.href.replace('/edit', '');
+                    }
+                    else {
+                        window.location.href = '/';
+                    }
                 });
                 break;
             case CTX_DELETE:
@@ -59,7 +64,7 @@ function updateContext() {
     if (window.location.href.endsWith('create')) {
         return CTX_CREATE;
     }
-    else if (window.location.href.endsWith('edit')) {
+    else if (window.location.href.endsWith('edit') || window.location.href.endsWith('profile')) {
         return CTX_UPDATE;
     }
     else {

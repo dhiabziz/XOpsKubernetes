@@ -6,6 +6,8 @@ use app\core\Application;
 use app\controllers\HomeController;
 use app\controllers\AuthController;
 use app\controllers\LowonganController;
+use app\controllers\HistoryController;
+use app\controllers\ProfileController;
 
 if (!session_id()) {
     session_start();
@@ -36,5 +38,8 @@ $app->router->post('/lowongan/:id/edit', LowonganController::class, 'edit');
 $app->router->get('/lowongan/:id/delete', LowonganController::class, 'delete');
 $app->router->get('/lowongan/create', LowonganController::class, 'createPage');
 $app->router->post('/lowongan/create', LowonganController::class, 'create');
+$app->router->get('/history', HistoryController::class, 'index');
+$app->router->get('/profile', ProfileController::class, 'index');
+$app->router->post('/profile', ProfileController::class, 'edit');
 
 $app->run();

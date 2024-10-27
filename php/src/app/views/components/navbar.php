@@ -11,7 +11,6 @@ $role = $hasLoggedIn ? $_SESSION['role'] : 'guest';
 
 if ($role === 'jobseeker') {
     $navLinks["Riwayat"] = "/history";
-    $navLinks["Profil"] = "/profile";
 }
 elseif ($role === 'company') {
     $navLinks["Profil"] = "/profile";

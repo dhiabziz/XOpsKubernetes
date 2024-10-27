@@ -59,4 +59,9 @@ class LowonganService extends Service
     {
         $this->lowonganRepository->createLowongan($data);
     }
+
+    public function getLowonganHistory(int $userId, array $options = [])
+    {
+        return $this->lowonganRepository->getLowonganHistory($userId);
+    }
 }
