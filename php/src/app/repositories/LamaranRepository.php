@@ -63,4 +63,20 @@ class LamaranRepository extends Repository
 
         return $this->findAll($sqlQuery, $params);
     }
+
+    public function createLamaran(array $data)
+    {
+        $sqlQuery = "INSERT INTO lamaran (user_id, lowongan_id, cv_path, video_path)";
+        $createCond = " VALUES (:user_id, :lowongan_id, :cv_path, :video_path);";
+
+        $params = [
+            'user_id' => $data['user_id'],
+            'lowongan_id' => $data['lowongan_id'],
+            'cv_path' => $data['cv_path'],
+            'video_path' => $data['video_path']
+        ];
+
+        $sqlQuery = $sqlQuery . $createCond . ';';
+        $this->save($sqlQuery, $params);
+    }
 }

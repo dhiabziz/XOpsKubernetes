@@ -2,6 +2,7 @@
 
 namespace app\services;
 use app\core\Service;
+use app\core\Application;
 use app\exceptions\BadRequestException;
 use app\exceptions\NotFoundException;
 use app\exceptions\BaseException;
@@ -63,5 +64,16 @@ class LowonganService extends Service
     public function getLowonganHistory(int $userId, array $options = [])
     {
         return $this->lowonganRepository->getLowonganHistory($userId);
+    }
+
+    public function getLowonganIdFromRequest()
+    {
+        $params = Application::$app->request->getPathParams();
+        $lowonganId = $params[0];
+        if(!is_numeric($lowonganId) || !preg_match('/^[0-9]+$/', $lowonganId)){
+            throw new NotFoundException("Format ID salah!");
+        }
+
+        return $lowonganId;
     }
 }

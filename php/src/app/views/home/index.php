@@ -5,7 +5,7 @@ use app\core\Application;
 include_once Application::$BASE_PATH . '/../app/views/components/navbar.php';
 
 $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';
-$hasMoreContent = (count($data) > 5);
+$hasMoreContent = (count($data) >= 5);
 
 ?>
 <div class="home-container">

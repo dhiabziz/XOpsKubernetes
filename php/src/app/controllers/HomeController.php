@@ -64,7 +64,7 @@ class HomeController extends Controller
     public function search()
     {
         $options = Application::$app->request->getQueryParams();
-        if ($_SESSION['role'] === 'company') {
+        if (isset($_SESSION['role']) && $_SESSION['role'] === 'company') {
             $options['companyId'] = $_SESSION['user_id'];
         }
 

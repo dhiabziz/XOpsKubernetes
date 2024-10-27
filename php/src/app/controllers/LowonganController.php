@@ -33,7 +33,7 @@ class LowonganController extends Controller
     {   
         $data = [];
 
-        $lowonganId = $this->getLowonganIdFromRequest();
+        $lowonganId = $this->lowonganService->getLowonganIdFromRequest();
         $lowongan = $this->lowonganService->getLowonganByLowonganId($lowonganId);
         $company = $this->userService->getUserById($lowongan['company_id']);
         $companyDetails = $this->userService->getCompanyDetailByUserId($lowongan['company_id']);
@@ -65,22 +65,12 @@ class LowonganController extends Controller
         return $this->render('index', $data);
     }
 
-    public function getLowonganIdFromRequest()
-    {
-        $params = Application::$app->request->getPathParams();
-        $lowonganId = $params[0];
-        if(!is_numeric($lowonganId) || !preg_match('/^[0-9]+$/', $lowonganId)){
-            throw new NotFoundException("Format ID salah!");
-        }
-
-        return $lowonganId;
-    }
 
     public function editPage()
     {
         $data = [];
         
-        $lowonganId = $this->getLowonganIdFromRequest();
+        $lowonganId = $this->lowonganService->getLowonganIdFromRequest();
         $lowongan = $this->lowonganService->getLowonganByLowonganId($lowonganId);
         $data['lowongan'] = $lowongan;
 
@@ -100,14 +90,14 @@ class LowonganController extends Controller
             $this->lowonganService->handleInputErrors($errors);
         }
 
-        $data['lowongan_id'] = $this->getLowonganIdFromRequest();
+        $data['lowongan_id'] = $this->lowonganService->getLowonganIdFromRequest();
 
         $this->lowonganService->updateLowongan($data);
     }
 
     public function delete()
     {
-        $lowonganId = $this->getLowonganIdFromRequest();
+        $lowonganId = $this->lowonganService->getLowonganIdFromRequest();
         
         $this->lowonganService->deleteLowongan($lowonganId);
     }

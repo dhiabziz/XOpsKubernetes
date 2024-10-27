@@ -5,6 +5,7 @@ use app\core\Application;
 include_once Application::$BASE_PATH . '/../app/views/components/navbar.php';
 
 $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'guest';
+$currentUrl = $_SERVER['REQUEST_URI'];
 
 extract($data);
 
@@ -27,6 +28,7 @@ extract($data);
     <div class="action-container">
         <?php if ($role === 'jobseeker' && $lowongan['is_open'] && !isset($lamaran)) {?>
         <div class="cta-container">
+            <a href="<?= $currentUrl ?>/apply">
             <button class="nav__btn apply-btn">
                 <svg class="apply-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#0073b1">
                     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -35,6 +37,7 @@ extract($data);
                 </svg>
                 Lamar
             </button>
+            </a>
         </div>
         <?php } elseif ($role === 'company' && $lowongan['company_id'] === $_SESSION['user_id']) {?>
         <div class="edit-lowongan-container">

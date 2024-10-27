@@ -8,6 +8,7 @@ use app\controllers\AuthController;
 use app\controllers\LowonganController;
 use app\controllers\HistoryController;
 use app\controllers\ProfileController;
+use app\controllers\LamaranController;
 
 if (!session_id()) {
     session_start();
@@ -41,5 +42,7 @@ $app->router->post('/lowongan/create', LowonganController::class, 'create');
 $app->router->get('/history', HistoryController::class, 'index');
 $app->router->get('/profile', ProfileController::class, 'index');
 $app->router->post('/profile', ProfileController::class, 'edit');
+$app->router->get('/lowongan/:id/apply',  LamaranController::class, 'applyPage');
+$app->router->post('/lowongan/:id/apply',  LamaranController::class, 'apply');
 
 $app->run();

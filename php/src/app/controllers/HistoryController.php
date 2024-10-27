@@ -1,12 +1,10 @@
 <?php
 
 namespace app\controllers;
-use app\core\Application;
 use app\core\Controller;
 use app\exceptions\BaseException;
 use app\services\LowonganService;
 use app\services\UserService;
-use app\services\LamaranService;
 
 class HistoryController extends Controller {
 

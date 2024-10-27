@@ -32,10 +32,11 @@
 
 .search-container {
     display: flex;
-    align-items: left;
+    align-items: center;
+    justify-content: flex-start;
     width: 15rem;
     border-radius: 0.5rem;
-    padding: 0.6rem 0.6rem;
+    padding: 0.2rem 0.6rem;
 }
 
 .search-container, .search-container * {
@@ -52,7 +53,7 @@
 .search-input {
     border: none;
     outline: none;
-    font-size: 1rem;
+    font-size: 0.8rem;
     width: 100%;
 }
 

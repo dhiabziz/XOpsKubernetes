@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 function updateContext() {
-    if (window.location.href.endsWith('create')) {
+    if (window.location.href.endsWith('create') || window.location.href.endsWith('apply')) {
         return CTX_CREATE;
     }
     else if (window.location.href.endsWith('edit') || window.location.href.endsWith('profile')) {
